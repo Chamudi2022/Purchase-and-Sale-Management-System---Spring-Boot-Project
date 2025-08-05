@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- th means thymleaf start (using th to access attributes). file name :: headerFragment is name of the fragment-->
+
+<head th:replace="header :: headerFragment">
+
+
+</head>
+
+<body>
+
+    <!-- navbar start -->
+    <!-- th means thymleaf start (using th to access attributes).   file name and fragment name -->
+    <nav th:replace="topnavbar :: topNavBarFragment">
+
+
+    </nav>
+    <!-- navbar end -->
+
+    <div class="container-fluid">
+        <div class="row mt-1 p-3 text-center fw.bold bg-info">
+            <div class="col">
+                <h2>Supplier Management</h2>
+            </div>
+        </div>
+        <div class="row mt-1 p-1">
+            <div class="col-1"></div>
+            <!-- form start -->
+            <div class="col-10">
+                <div class="card card-body card-border">
+                    <!-- collapse start -->
+                    <div class="row mt-1 p-1">
+                        <div class="col-6" id="buttonModify">
+                            <!-- Catching the object set to the window  === fillDataIntoTableThree , fillDataIntoTableFour -->
+                            <button type="button" onclick="supplierEdit(window['editob'] , window['editRowIndex'])"
+                                class="btn btn-warning">Edit</button>
+                            <button type="button" onclick="supplierDelete(window['editob'] , window['editRowIndex'])"
+                                class="btn btn-danger">Delete</button>
+                            <button type="button" onclick="supplierView(window['editob'] , window['editRowIndex'])"
+                                class="btn btn-info">View</button>
+
+                        </div>
+                    </div>
+                    <div class="row mt-1 p-1">
+                        <div class="col">
+                            <button class="btn btn-primary" data-bs-toggle="collapse"
+                                data-bs-target="#supplierFormCollapse">Supplier Form</button>
+                            <button class="btn btn-primary" data-bs-toggle="collapse"
+                                data-bs-target="#supplierTableCollapse">Supplier Table</button>
+                        </div>
+                    </div>
+                    <div class="row mt-1">
+                        <div class="col-12">
+                            <div class="collapse" id="supplierFormCollapse">
+                                <div class="card card-body form-background">
+                                    <!-- form start -->
+                                    <!-- clear onsubmit == reason not use action and method  so, not form submission-->
+                                    <form onsubmit="return false" id="supplierForm">
+
+                                        <!-- required start -->
+                                        <div class="row mt-1 p-1 text-end">
+                                            <div class="col">
+                                                <label for="" class="form-label fw-bold">Required <span
+                                                        class="text-danger">*</span></label>
+                                            </div>
+                                        </div>
+                                        <!-- required end -->
+                                        <!-- name / email / mobile no / land no start -->
+                                        <div class="row mt-1 p-1">
+                                            <div class="col-3">
+                                                <label for="textName" class="form-label fw-bold">Supplier Name : <span
+                                                        class="text-danger">*</span></label>
+                                                <input type="text" class="form-input form-control" id="textName"
+                                                    onkeyup="textValidator(this, '^([A-Z][a-z]{1,20}[ ])+([a-z]{2}[ ])?([A-Z][a-z]{1,20})$', 'supplier', 'name');"
+                                                    placeholder="Enter Supplier Name" required data-bs-toggle="tooltip"
+                                                    data-bs-placement="top" title="Enter Supplier Name" </div>
+                                                <div class="note">Letters Only</div>
+
+                                            </div>
+                                            <!--    +  one or more,  \\s  space,  ? 0 or 1 -->
+                                            <div class="col-3">
+                                                <label for="emailEmail" class="form-label fw-bold">Email : <span
+                                                        class="text-danger">*</span></label>
+                                                <input type="email" class="form-control" id="emailEmail"
+                                                    placeholder="Enter Email"
+                                                    onkeyup="textValidator(this,'^[A-Za-z0-9\\.$]{5,20}[@][a-z]{4,8}[.][a-z]{2,4}$' , 'supplier' , 'email')"
+                                                    required data-bs-toggle="tooltip" data-bs-placement="top"
+                                                    title="Enter Valid Email">
+                                                <!-- this == catch element , supplier == object name , email == property name -->
+                                                <div class="note">Ex : chamudi.nc@gmail.com</div>
+                                            </div>
+                                            <div class="col-3">
+                                                <label for="textMobileNo" class="form-label fw-bold">Mobile No : <span
+                                                        class="text-danger">*</span></label>
+                                                <!-- this == catch element , supplier == object name , mobile == property name -->
+                                                <input type="text" class="form-control" id="textMobileNo"
+                                                    onkeyup="textValidator(this , '^[0][7][01245678][0-9]{7}$' ,'supplier','mobileno')"
+                                                    placeholder="Enter Your Mobile No" required data-bs-toggle="tooltip"
+                                                    data-bs-placement="top" title="Enter Valid Mobile No">
+                                                <div class="note">07xxxxxxxx</div>
+                                            </div>
+                                            <div class="col-3">
+                                                <label for="textLandNo" class="form-label fw-bold">Land No :
+                                                </label>
+                                                <!-- this == catch element , supplier == object name , land == property name -->
+                                                <input type="text" class="form-control" id="textLandNo"
+                                                    placeholder="Enter Your Land No" data-bs-toggle="tooltip"
+                                                    data-bs-placement="top" title="Enter Valid Land No"
+                                                    onkeyup="textValidator(this, '^[0][12345689][0-9]{8}$', 'supplier','note')">
+                                                <div class="note">0xxxxxxxxx</div>
+                                            </div>
+                                        </div>
+                                        <!-- name / email / mobile no / land no end -->
+
+                                        <!-- item list start-->
+                                        <div class="row mt-1 p-1">
+                                            <div class="col-1"></div>
+                                            <div class="col-4">
+                                                <label for="selectAllItem" class="form-label fw-bold">All Items
+                                                    :</label>
+                                                <select id="selectAllItem" class="form-select" multiple></select>
+                                            </div>
+                                            <div class="col-1 text-center">
+                                                <button type="button" onclick="addSelectedItem()" style="width: 55px;"
+                                                    class="btn mt-2 btn-success"> > </button> <br>
+                                                <button type="button" onclick="addAllItem()" style="width: 55px;"
+                                                    class="btn mt-1 btn-success"> >> </button> <br>
+                                                <button type="button" onclick="removeSelectedItem()"
+                                                    style="width: 55px;" class="btn mt-1 btn-success">
+                                                    < </button> <br>
+                                                        <button type="button" onclick="removeAllItem()"
+                                                            style="width: 55px;" class="btn mt-1 btn-success">
+                                                            << </button> <br>
+                                            </div>
+                                            <div class="col-4">
+                                                <label for="selectSlectedItem" class="form-label fw-bold">Selected Items
+                                                    :</label>
+                                                <select id="selectSlectedItem" class="form-select" multiple></select>
+                                            </div>
+                                            <div class="col-2"></div>
+                                        </div>
+                                        <!-- item list end-->
+
+                                        <!-- bank name / bank branch name / bank account no / holder name start -->
+                                        <div class="row mt-1 p-1">
+                                            <div class="col-3">
+                                                <label for="textBankName" class="form-label fw-bold">Bank Name : <span
+                                                        class="text-danger">*</span></label>
+                                                <input type="text" class="form-input form-control" id="textBankName"
+                                                    onkeyup="textValidator(this,  '^([A-Z][a-z]{1,20}[ ])+([a-z]{2}[ ])?([A-Z][a-z]{1,20})$', 'supplier', 'bankname')"
+                                                    placeholder="Enter Bank Name" required data-bs-toggle="tooltip"
+                                                    data-bs-placement="top" title="Enter Bank Name" </div>
+                                                <div class="note">Letters Only</div>
+
+                                            </div>
+                                            <div class="col-3">
+                                                <label for="textBankBranchName" class="form-label fw-bold">Bank Branch
+                                                    Name
+                                                    : <span class="text-danger">*</span></label>
+                                                <input type="text" class="form-input form-control"
+                                                    id="textBankBranchName"
+                                                    onkeyup="textValidator(this, '^([A-Za-z]{5,20}[.]?[\\s]?)+$', 'supplier', 'bankbranchname')"
+                                                    placeholder="Enter Bank Name" required data-bs-toggle="tooltip"
+                                                    data-bs-placement="top" title="Enter Bank Branch Name" </div>
+                                                <div class="note">Letters Only</div>
+
+                                            </div>
+                                            <div class="col-3">
+                                                <label for="textBankAccountNo" class="form-label fw-bold">Bank Account
+                                                    No :
+                                                    <span class="text-danger">*</span></label>
+                                                <input type="text" class="form-input form-control"
+                                                    id="textBankAccountNo"
+                                                    onkeyup="textValidator(this, '^([0-9]{5,12})$', 'supplier', 'bankaccountnumber')"
+                                                    placeholder="Enter Bank Account No" required
+                                                    data-bs-toggle="tooltip" data-bs-placement="top"
+                                                    title="Enter Bank Account No" </div>
+                                                <div class="note">Ex: 4578965241258</div>
+
+                                            </div>
+                                            <div class="col-3">
+                                                <label for="textHolderName" class="form-label fw-bold">Holder Name :
+                                                    <span class="text-danger">*</span></label>
+                                                <input type="text" class="form-input form-control" id="textHolderName"
+                                                    onkeyup="textValidator(this,  '^([A-Z][a-z]{1,20}[ ])+([a-z]{2}[ ])?([A-Z][a-z]{1,20})$', 'supplier', 'holdername')"
+                                                    placeholder="Enter Holder Name" required data-bs-toggle="tooltip"
+                                                    data-bs-placement="top" title="Enter Holder Name" </div>
+                                                <div class="note">Letters Only</div>
+
+                                            </div>
+                                        </div>
+                                        <!-- bank name / bank branch name / bank account no / holder name end -->
+
+                                        <!-- Buisness Registration No / status / creaditamount / ariaseamount start -->
+                                        <div class="row mt-1 p-1">
+                                            <div class="col-3">
+                                                <label for="textBuisnessRegistrationNo"
+                                                    class="form-label fw-bold">Buisness
+                                                    Registration No :</label>
+                                                <input type="text" class="form-input form-control"
+                                                    id="textBuisnessRegistrationNo"
+                                                    onkeyup="textValidator(this, '^([0-9]{5,12})$', 'supplier', 'buisnessregistrationno')"
+                                                    placeholder="Enter Buisness Registration No" required
+                                                    data-bs-toggle="tooltip" data-bs-placement="top"
+                                                    title="Enter Buisness Registration No" </div>
+                                                <div class="note">Ex: BR-20040718965</div>
+
+                                            </div>
+                                            <div class="col-3">
+                                                <label for="selectStatus" class="form-label fw-bold">Status : <span
+                                                        class="text-danger">*</span></label>
+                                                <!-- this == catch element , supplier == object name , name == property name -->
+                                                <select id="selectStatus" class="form-select" required
+                                                    data-bs-toggle="tooltip" data-bs-placement="top"
+                                                    title="Select Correct Status"
+                                                    onchange="dynamicValidator(this,'supplier','supplierstatus_id')">
+
+                                                </select>
+                                                <div class="note">Requested</div>
+                                            </div>
+                                            <div class="col-3">
+                                                <label for="textCreaditAmount" class="form-label fw-bold">Creadit Amount
+                                                    :
+                                                    <span class="text-danger">*</span></label>
+                                                <input type="text" class="form-input form-control"
+                                                    id="textCreaditAmount"
+                                                    onkeyup="textValidator(this, '^(([1-9][0-9]{0,5})|([1-9][0-9]{0,5}[.]{0,1}[0-9]{2}))$', 'supplier', 'creaditamount')"
+                                                    placeholder="Enter Creadit Amount" required data-bs-toggle="tooltip"
+                                                    data-bs-placement="top" title="Enter Creadit Amount" </div>
+                                                <div class="note">10000.00</div>
+                                            </div>
+                                            <div class="col-3">
+                                                <label for="textAriaseAmount" class="form-label fw-bold">Ariase Amount :
+                                                    <span class="text-danger">*</span></label>
+                                                <input type="text" class="form-input form-control" id="textAriaseAmount"
+                                                    onkeyup="textValidator(this, '^(([0-9]{2}[.][0]{2})|([1-9][0-9]{0,5}[.]{0,1}[0-9]{2}))$', 'supplier', 'ariaseamount')"
+                                                    placeholder="Enter Ariase Amount" required data-bs-toggle="tooltip"
+                                                    data-bs-placement="top" title="Enter Ariase Amount" </div>
+                                                <div class="note">10000.00</div>
+                                            </div>
+
+                                        </div>
+
+                                        <!-- Buisness Registration No / status / creaditamount / ariaseamount end -->
+
+                                        <!-- Address / note start -->
+
+                                        <div class="row mt-1 p-1">
+                                            <div class="col-6">
+                                                <label for="textareaAddress" class="form-label fw-bold">Address : <span
+                                                        class="text-danger">*</span></label>
+                                                <textarea id="textareaAddress" class="form-control"
+                                                    placeholder="Enter Address" required
+                                                    onkeyup="textValidator(this, '^([A-Za-z0-9\\/]{1,20}[,][\\s])+([A-Z][a-z]{2,20}[.])$', 'supplier','address')"></textarea>
+                                                <div class="note">Enter Your Address</div>
+                                            </div>
+                                            <!--    +  one or more,  \\s  space,  ? 0 or 1 -->
+                                            <!-- <div class="col-6">
+                                                <label for="textareaNote" class="form-label fw-bold">Note : <span
+                                                        class="text-danger">(Optional)</span></label>
+                                                <textarea name="" id="textareaNote" class="form-control"
+                                                    onkeyup="textValidator(this, '^([A-Za-z0-9\\/]{1,20}[.]?[\\s]?)+$', 'supplier', 'note')"></textarea>
+                                                <div class="note">If you like enter note. You an write here !</div>
+                                            </div> -->
+                                        </div>
+                                        <!-- Address / note end -->
+
+                                        <!-- buttons start -->
+                                        <div class="row mt-1 p-1">
+                                            <div class="col-4">
+                                                <button type="button" id="supplierButtonDelete" onclick="let userConfirmRefresh = window.confirm('Do you need to Refresh the form...!');
+                                            if (userConfirmRefresh) {
+                                                // call refresh table function
+                                                  refreshSupplierTable();
+                                                // call refresh form function
+                                                  refreshSupplierForm();
+                                            }" class="btn btn-danger fw-bold button-height">Clear</button>
+                                            </div>
+                                            <div class="col-4">
+                                                <button type="button" id="supplierButtonEdit"
+                                                    class="btn btn-warning fw-bold button-height"
+                                                    onclick="buttonSupplierEdit()">Edit</button>
+                                            </div>
+                                            <div class="col-4">
+                                                <button type="button" id="supplierButtonSubmit"
+                                                    class="btn btn-success fw-bold button-height"
+                                                    onclick="buttonSupplierSubmit()">Submit</button>
+                                            </div>
+                                        </div>
+                                        <!-- buttons end -->
+
+                                    </form>
+                                    <!-- form end -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="row mt-1">
+                        <div class="col-12">
+                            <div class="collapse" id="supplierTableCollapse">
+                                <div class="card card-body form-background">
+                                    <table class="table table-striped" id="tableSupplier">
+                                        <thead class="table-primary">
+                                            <th>#</th>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Mobile No</th>
+                                            <th>Creadit Amount</th>
+                                            <th>Ariase Amount</th>
+                                            <th>Status</th>
+                                            <th>Modify</th>
+                                        </thead>
+                                        <tbody id="tableSupplierBody">
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <!-- collapse end -->
+                        </div>
+                    </div>
+                    <div class="col-1"></div>
+                </div>
+            </div>
+
+            <div class="modal" id="supplierModalView" data-bs-backdrop="static" data-bs-keyboard="false">
+                <div class="modal-dialog modal-xl">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="text-warning">View Supplier</h1>
+                            <button type="button" class="btn btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="crad">
+                                <div class="card-body">
+                                    <table class="table table-striped table-bordered border-primary table-warning"
+                                        id="supplierTableView">
+                                        <tr>
+                                            <th>Supplier No</th>
+                                            <td id="tdSupplierNo"></td>
+                                        </tr>
+                                        <tr>
+                                            <th>Supplier Name</th>
+                                            <td class="p-3 mb-2 bg-gradient-light text-dark" id="tdSupplierName">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th>Supplier Email</th>
+                                            <td id="tdSupplierEmail"></td>
+                                        </tr>
+                                        <tr>
+                                            <th>Supplier Mpbile</th>
+                                            <td class="p-3 mb-2 bg-gradient-light text-dark" id="tdSupplierMobile">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th>Supplier Bank Name</th>
+                                            <td id="tdSupplierBankName"></td>
+                                        </tr>
+                                        <tr>
+                                            <th>Supplier Bank Branch Name</th>
+                                            <td class="p-3 mb-2 bg-gradient-light text-dark"
+                                                id="tdSupplierBankBranchName">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th>Supplier Bank Account No</th>
+                                            <td id="tdSupplierBankAccountNo"></td>
+                                        </tr>
+                                        <tr>
+                                            <th>Supplier Holder Name</th>
+                                            <td class="p-3 mb-2 bg-gradient-light text-dark" id="tdSupplierHolderName">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th>Supplier Status</th>
+                                            <td id="tdSupplierStatus"></td>
+                                        </tr>
+                                        <tr>
+                                            <th>Supplier Creadit Amount</th>
+                                            <td class="p-3 mb-2 bg-gradient-light text-dark"
+                                                id="tdSupplierCreaditAmount">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th>Supplier Ariase Amount</th>
+                                            <td id="tdSupplierAriaseAmount"></td>
+                                        </tr>
+                                        <tr>
+                                            <th>Supplier Address</th>
+                                            <td class="p-3 mb-2 bg-gradient-light text-dark" id="tdSupplierAddress">
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="modal-footer">
+
+                            <button class="btn btn-info me-1 fw-bold" onclick="buttonPrintRow()">Print</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- before link supplier.js  reason =  tablecommon.js use in supplier.js-->
+
+    <script src="/script/bar.js"></script>
+    <script src="/script/commonFunction.js"></script>
+    <script src="/script/commonValidator.js"></script>
+    <script src="/script/tablecommon.js"></script>
+    <script src="/uicontroljs/supplier.js"></script>
+
+</body>
+
+</html>

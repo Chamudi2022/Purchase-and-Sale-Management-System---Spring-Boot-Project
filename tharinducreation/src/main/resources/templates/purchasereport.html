@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- th means thymleaf start (using th to access attributes). file name :: headerFragment is name of the fragment-->
+
+<head th:replace="header :: headerFragment">
+
+
+</head>
+
+<head>
+    <script src="chart/chartmin.js"></script>
+</head>
+
+<body>
+
+    <!-- navbar start -->
+    <!-- th means thymleaf start (using th to access attributes).   file name and fragment name -->
+    <nav th:replace="topnavbar :: topNavBarFragment">
+
+
+    </nav>
+    <!-- navbar end -->
+
+    <div class="container-fluid">
+        <div class="row mt-2 p-3 text-center fw-bold bg-info">
+            <div class="col">
+                <h2>Purchase Report Management</h2>
+            </div>
+        </div>
+         <div class="row mt-2">
+            <div class="col-3"></div>
+           <div class="col-6">
+             <button class="btn btn-primary" type="button" onclick="printChart()">Print</button>
+           </div>
+           <div class="col-3"></div>
+        </div>
+        <div class="row mt-2">
+            <div class="col-3"></div>
+           <div class="col-6">
+             <canvas id="myChart"></canvas>
+           </div>
+           <div class="col-3"></div>
+        </div>
+
+    </div>
+
+    <!-- before link purchasereport.js  reason =  tablecommon.js use in purchasereport.js-->
+
+    <script src="/script/bar.js"></script>
+    <script src="/script/commonFunction.js"></script>
+    <script src="/script/commonValidator.js"></script>
+    <script src="/script/tablecommon.js"></script>
+    <script src="/uicontroljs/reports.js"></script>
+
+
+</body>
+
+</html>

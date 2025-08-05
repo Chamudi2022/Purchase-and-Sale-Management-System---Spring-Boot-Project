@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- th means thymleaf start (using th to access attributes). file name :: headerFragment is name of the fragment-->
+
+<head th:replace="header :: headerFragment">
+
+
+</head>
+
+<head>
+    <script src="chart/chartmin.js"></script>
+</head>
+
+<body>
+
+    <!-- navbar start -->
+    <!-- th means thymleaf start (using th to access attributes).   file name and fragment name -->
+    <nav th:replace="topnavbar :: topNavBarFragment">
+
+
+    </nav>
+    <!-- navbar end -->
+
+    <div class="container-fluid">
+        <div class="row mt-2 p-3 text-center fw-bold bg-info">
+            <div class="col">
+                <h2>Roq Report Management</h2>
+            </div>
+        </div>
+        <div class="row mt-2">
+            <div class="col-2"></div>
+            <div class="col-8">
+                <div class="row">
+                     <div class="col-3">
+                        <label for="selectItem" class="fw-bold">Select Item</label>
+                        <select class="form-select" id="selectItem">
+                        </select>
+                    </div>
+                    <div class="col-3">
+                        <label for="dateStartDate" class="fw-bold">Start Date</label>
+                        <input type="date" class="form-control" id="dateStartDate">
+                    </div>
+                    <div class="col-3">
+                        <label for="dateEndDate" class="fw-bold">End Date</label>
+                        <input type="date" class="form-control" id="dateEndDate">
+                    </div>
+                    <div class="col-3">
+                        <label for="selectType" class="fw-bold">Select Type</label>
+                        <select class="form-select" id="selectType">
+                            <option value="" disabled selected>Select Type</option>
+                            <option value="Weekly">Weekly</option>
+                            <option value="Monthly">Monthly</option>
+                        </select>
+                    </div>
+                    <div class="col-3">
+                         <button class="btn btn-primary me-2" type="button" onclick="generateReport()">Generate </button>
+                         <button class="btn btn-primary" type="button" onclick="printChart()">Print </button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-2"></div>
+        </div>
+        <div class="row mt-2">
+            <div class="col-1"></div>
+            <div class="col-5">
+                <table class="table table-striped" id="roqReport">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>No</th>
+                            <th>Month Name</th>
+                            <th>Sales Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBodyRoq"></tbody>
+                </table>
+            </div>
+            <div class="col-5">
+                <canvas id="myChart"></canvas>   
+            </div>
+            <div class="col-1"></div>
+
+        </div>
+    </div>
+
+    <!-- before link roqreport.js  reason =  tablecommon.js use in roqreport.js-->
+
+    <script src="/script/bar.js"></script>
+    <script src="/script/commonFunction.js"></script>
+    <script src="/script/commonValidator.js"></script>
+    <script src="/script/tablecommon.js"></script>
+    <script src="/uicontroljs/roqreport.js"></script>
+
+
+</body>
+
+</html>

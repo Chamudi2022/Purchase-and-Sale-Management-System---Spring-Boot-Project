@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- th means thymleaf start (using th to access attributes). file name :: headerFragment is name of the fragment-->
+
+<head th:replace="header :: headerFragment">
+
+
+</head>
+
+<body>
+
+    <!-- navbar start -->
+    <!-- th means thymleaf start (using th to access attributes).   file name and fragment name -->
+    <nav th:replace="topnavbar :: topNavBarFragment">
+
+
+    </nav>
+    <!-- navbar end -->
+
+    <div class="container-fluid">
+        <div class="row mt-2 p-3 text-center fw-bold bg-info">
+            <div class="col">
+                <h2>Sample Modification</h2>
+            </div>
+        </div>
+        <div class="row mt-2 p-1">
+            <div class="col-1"></div>
+            <!-- form area start -->
+            <div class="col-10">
+                <div class="card card-body card-border">
+                    <div class="row mt-1 p-1">
+                        <div class="col-6" id="buttonModify">
+                            <!-- Catching the object set to the window  === fillDataIntoTableThree , fillDataIntoTableFour -->
+                            <button type="button" onclick="sampleTestEdit(window['editob'] , window['editRowIndex'])"
+                                class="btn btn-warning">Edit</button>
+                            <button type="button" onclick="sampleTestDelete(window['editob'] , window['editRowIndex'])"
+                                class="btn btn-danger">Delete</button>
+                        </div>
+                    </div>
+
+                    <div class="row mt-1 p-1">
+                        <div class="col">
+                            <button class="btn btn-primary" data-bs-toggle="collapse"
+                                data-bs-target="#sampleTestFormCollapse">Sample Test Form</button>
+                        </div>
+                    </div>
+                    <div class="row mt-1">
+                        <div class="col-12">
+                            <div class="collapse" id="sampleTestFormCollapse">
+                                <div class="card card-body form-background">
+
+                                    <!-- form start -->
+                                    <!-- clear onsubmit == reason not use action and method  so, not form submission-->
+                                    <form id="sampleTestEmployee" onsubmit="return false">
+                                        <!-- required mark start -->
+                                        <div class="row mt-1 p-1 text-end">
+                                            <div class="col">
+                                                <label for="" class="form-label fw-bold">Required <span
+                                                        class="text-danger">*</span></label>
+                                            </div>
+                                        </div>
+                                        <!-- required mark end -->
+
+                                        <div class="row mt-1">
+                                            <div class="col">
+                                                <label for="selectTestType" class="form-label fw-bold">Test Type :
+                                                    <span class="text-danger">*</span></label>
+                                                <!-- this == catch element , sampletest == object name ,  == property name -->
+                                                <select name="" id="selectTestType" class="form-select" required
+                                                    data-bs-toggle="tooltip" data-bs-placement="top"
+                                                    title="Select Correct Designation"
+                                                    onchange="dynamicValidator(this,'sampletest','sample_test_id');filterSampleTest()">
+
+                                                </select>
+                                                <!-- this - select tag -->
+                                              
+                                            </div>
+                                            <div class="col">
+                                                <label for="selectTestCategory" class="form-label fw-bold">Test Category
+                                                    :
+                                                    <span class="text-danger">*</span></label>
+                                                <!-- this == catch element , sampletest == object name ,  == property name -->
+                                                <select name="" id="selectTestCategory" class="form-select" required
+                                                    data-bs-toggle="tooltip" data-bs-placement="top"
+                                                    title="Select Correct Designation"
+                                                    onchange="dynamicValidator(this,'sampletest','sample_test_id');filterSampleTest()">
+
+                                                </select>
+                                                <!-- this - select tag -->
+                                            
+                                            </div>
+                                        </div>
+
+
+
+                                        <!-- buttons start -->
+                                        <div class="row mt-1 p-1">
+                                            <div class="col-4">
+                                                <button type="button" id="employeeButtonDelete" onclick="let userConfirmRefresh = window.confirm('Do you need to Refresh the form...!');
+                                            if (userConfirmRefresh) {
+                                                // call refresh table function
+                                                  refreshEmployeeTable();
+                                                // call refresh form function
+                                                  refreshEmployeeForm();
+                                            }" class="btn btn-danger fw-bold button-height">Clear</button>
+                                            </div>
+                                            <div class="col-4">
+                                                <button type="button" id="employeeButtonEdit"
+                                                    class="btn btn-warning fw-bold button-height"
+                                                    onclick="buttonEmployeeEdit()">Edit</button>
+                                            </div>
+                                            <div class="col-4">
+                                                <button type="button" id="employeeButtonSubmit"
+                                                    class="btn btn-success fw-bold button-height"
+                                                    onclick="buttonEmployeeSubmit()">Submit</button>
+                                            </div>
+                                        </div>
+                                        <!-- buttons end -->
+                                    </form>
+                                    <!-- form end -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- before link employe.js  reason =  tablecommon.js use in employee.js-->
+
+    <script src="/script/bar.js"></script>
+    <script src="/script/commonFunction.js"></script>
+    <script src="/script/commonValidator.js"></script>
+    <script src="/script/validation.js"></script>
+    <script src="/script/tablecommon.js"></script>
+    <script src="/uicontroljs/employee.js"></script>
+
+
+</body>
+
+</html>

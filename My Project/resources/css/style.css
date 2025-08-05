@@ -1,0 +1,19 @@
+.form-background{
+    background-color: ghostwhite;
+}
+.note{
+   color: blue;
+   font-size: smaller;
+   font-style: italic;
+}
+.button-height{
+    height: 40px;
+    width: 250px;
+    border-radius: 15px;
+    font-size: medium;
+    font-weight: 300;
+}
+
+.card-border{
+    border-color: blueviolet;
+}

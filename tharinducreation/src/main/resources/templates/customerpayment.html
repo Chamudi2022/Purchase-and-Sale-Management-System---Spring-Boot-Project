@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- th means thymleaf start (using th to access attributes). file name :: headerFragment is name of the fragment-->
+
+<head th:replace="header :: headerFragment">
+
+
+</head>
+
+<body>
+
+    <!-- navbar start -->
+    <!-- th means thymleaf start (using th to access attributes).   file name and fragment name -->
+    <nav th:replace="topnavbar :: topNavBarFragment">
+
+
+    </nav>
+    <!-- navbar end -->
+
+    <div class="container-fluid">
+        <div class="row mt-2 p-3 text-center fw-bold bg-info">
+            <div class="col">
+                <h2>Customer Payment Management</h2>
+            </div>
+        </div>
+        <div class="row mt-2 p-1">
+            <div class="col-1"></div>
+            <!-- form area start -->
+            <div class="col-10">
+                <div class="card card-body card-border">
+                    <div class="row mt-1 p-1">
+                        <div class="col-6" id="buttonModify">
+                            <!-- Catching the object set to the window  === fillDataIntoTableThree , fillDataIntoTableFour -->
+                            <button type="button"
+                                onclick="customerpaymentView(window['editob'] , window['editRowIndex'])"
+                                class="btn btn-info">View</button>
+
+                        </div>
+                    </div>
+
+                    <div class="row mt-1 p-1">
+                        <div class="col">
+                            <button class="btn btn-primary" data-bs-toggle="collapse"
+                                data-bs-target="#customerpaymentFormCollapse">Customer Payment Form</button>
+                            <button class="btn btn-primary" data-bs-toggle="collapse"
+                                data-bs-target="#customerpaymentTableCollapse">Customer Payment Table</button>
+                        </div>
+                    </div>
+                    <div class="row mt-1">
+                        <div class="col-12">
+                            <div class="collapse" id="customerpaymentFormCollapse">
+                                <div class="card card-body form-background">
+                                    <!-- form start -->
+                                    <!-- clear onsubmit == reason not use action and method  so, not form submission-->
+                                    <form id="formCustomerPayment" onsubmit="return false">
+                                        <!-- required mark start -->
+                                        <div class="row mt-1 p-1 text-end">
+                                            <div class="col">
+                                                <label for="" class="form-label fw-bold">Required <span
+                                                        class="text-danger">*</span></label>
+                                            </div>
+                                        </div>
+                                        <!-- required mark end -->
+
+
+                                        <!-- customer / customer invoice / status / pay method start -->
+                                        <div class="row mt-1 p-1">
+                                            <div class="col-3">
+                                                <label for="selectCustomer" class="form-label fw-bold">Customer : <span
+                                                        class="text-danger">*</span></label>
+                                                <!-- this == catch element , customerpayment == object name , name == property name -->
+                                                <select id="selectCustomer" class="form-select" required
+                                                    data-bs-toggle="tooltip" data-bs-placement="top"
+                                                    title="Select Correct Customer"
+                                                    onchange="dynamicValidator(this,'customerpayment','customer_id');filterCustomerInvoiceByCustomer()">
+
+                                                </select>
+                                                <div class="note">Select Your Customer</div>
+                                            </div>
+                                            <div class="col-3">
+                                                <label for="selectCustomerInvoice" class="form-label fw-bold">Customer
+                                                    Invoice :
+                                                    <span class="text-danger">*</span></label>
+                                                <!-- this == catch element , customerpayment == object name ,  == property name -->
+                                                <select id="selectCustomerInvoice" class="form-select" required
+                                                    data-bs-toggle="tooltip" data-bs-placement="top"
+                                                    title="Select Customer Invoice"
+                                                    onchange="dynamicValidator(this,'customerpayment','customerinvoice_id')">
+
+                                                </select>
+                                                <!-- this - select tag -->
+                                            </div>
+                                            <div class="col-3">
+                                                <label for="selectStatus" class="form-label fw-bold">Status : <span
+                                                        class="text-danger">*</span></label>
+                                                <!-- this == catch element , customerpayment == object name , name == property name -->
+                                                <select id="selectStatus" class="form-select" required
+                                                    data-bs-toggle="tooltip" data-bs-placement="top"
+                                                    title="Select Correct Status"
+                                                    onchange="dynamicValidator(this,'customerpayment','customerpaymentstatus_id')">
+
+                                                </select>
+                                                <!-- status eka auto select unath binding oni. reason status eka change karanna puluwan nisa -->
+                                                <div class="note">Select Your Status</div>
+
+                                            </div>
+                                            <div class="col-3">
+                                                <label for="selectPayMethod" class="form-label fw-bold">Pay Method :
+                                                    <span class="text-danger">*</span></label>
+                                                <!-- this == catch element , customerpayment == object name , name == property name -->
+                                                <select id="selectPayMethod" class="form-select" required
+                                                    data-bs-toggle="tooltip" data-bs-placement="top"
+                                                    title="Select Correct Pay Method"
+                                                    onchange="dynamicValidator(this,'customerpayment','customerpaymethod_id');generatePayMethod()">
+                                                </select>
+                                                <!-- status eka auto select unath binding oni. reason status eka change karanna puluwan nisa -->
+                                                <div class="note">Select Your Pay Method</div>
+
+                                            </div>
+                                        </div>
+
+                                        <!-- customer / customer invoice / status / pay method end -->
+
+
+                                        <!-- invoice amount / paid amount / balance amount / note start -->
+                                        <div class="row mt-1 p-1">
+                                            <div class="col-3">
+                                                <label for="textInvoiceAmount" class="form-label fw-bold">Invoice Amount
+                                                    : <span class="text-danger">*</span></label>
+                                                <input type="text" class="form-input form-control"
+                                                    id="textInvoiceAmount"
+                                                    onkeyup="textValidator(this, '^(([1-9][0-9]{0,5})|([1-9][0-9]{0,5}[.]{0,1}[0-9]{2}))$', 'customerpayment', 'invoiceamount')"
+                                                    required placeholder="Enter Invoice Amount" data-bs-toggle="tooltip"
+                                                    data-bs-placement="top" title="Enter Invoice Amount" </div>
+                                                <div class="note">10000.00</div>
+                                            </div>
+
+                                            <div class="col-3">
+                                                <label for="textPaidAmount" class="form-label fw-bold">Paid Amount
+                                                    : <span class="text-danger">*</span></label>
+                                                <input type="text" class="form-input form-control" id="textPaidAmount"
+                                                    onkeyup="textValidator(this, '^(([1-9][0-9]{0,5})|([1-9][0-9]{0,5}[.]{0,1}[0-9]{2}))$', 'customerpayment', 'paidamount');generateBalanceAmount();"
+                                                    required placeholder="Enter Paid Amount" data-bs-toggle="tooltip"
+                                                    data-bs-placement="top" title="Enter Paid Amount" </div>
+                                                <div class="note">10000.00</div>
+                                            </div>
+                                            <div class="col-3">
+                                                <label for="textBalanceAmount" class="form-label fw-bold">Balance Amount
+                                                    : <span class="text-danger">*</span></label>
+                                                <input type="text" class="form-input form-control"
+                                                    id="textBalanceAmount"
+                                                    onkeyup="textValidator(this, '^(([1-9][0-9]{0,5})|([1-9][0-9]{0,5}[.]{0,1}[0-9]{2}))$', 'customerpayment', 'balanceamount')"
+                                                    required placeholder="Enter Balance Amount" data-bs-toggle="tooltip"
+                                                    data-bs-placement="top" title="Enter Balance Amount" </div>
+                                                <div class="note">10000.00</div>
+                                            </div>
+                                            <!-- <div class="col-3">
+                                                <label for="textareaNote" class="form-label fw-bold">Note : <span
+                                                        class="text-danger">(Optional)</span></label>
+                                                <textarea name="" id="textareaNote" class="form-control"
+                                                    onkeyup="textValidator(this, '^([A-Za-z0-9\\/]{1,20}[.]?[\\s]?)+$', 'customerpayment', 'note')"></textarea>
+                                                <div class="note">If you like enter note. You an write here !</div>
+                                            </div> -->
+                                            <!-- Invoice amount / paid amount / balance amount / note end -->
+                                        </div>
+
+                                        <!-- transfer no / transfer date time / deposite no / deposite date start -->
+                                        <div class="row mt-1 p-1">
+                                            <div class="col-2" id="fullTransferNo">
+                                                <label for="textTransferNo" class="form-label fw-bold">Transfer
+                                                    No :
+                                                </label>
+                                                <!-- this == catch element , customerpayment == object name , transfer_no == property name -->
+                                                <input type="text" class="form-control" id="textTransferNo"
+                                                    onkeyup="textValidator(this, '^([0-9]*)$', 'transfer_no');"
+                                                    data-bs-toggle="tooltip" data-bs-placement="top"
+                                                    title="Enter Transfer No">
+                                                <div class="note">Enter Transfer No</div>
+                                            </div>
+                                            <div class="col-4" id="fullTransferDateTime">
+                                                <label for="TransferDate" class="form-label fw-bold">Transfer
+                                                    Date Time
+                                                    :<label>
+                                                        <!-- onkeydown="return false"  ======== can't type on date field -->
+                                                        <!-- this == catch element , customerpayment == object name , transfer_datetime == property name -->
+                                                        <input onkeydown="return false"
+                                                            onchange="dateValidator(this,'customerpayment','transfer_datetime')"
+                                                            type="datetime-local" class="form-control" id="TransferDate"
+                                                            data-bs-toggle="tooltip" data-bs-placement="top"
+                                                            title="Select Correct Date">
+                                                        <div class="note">Select Date</div>
+                                            </div>
+                                            <div class="col-2" id="fullDepositNo">
+                                                <label for="textDepositNo" class="form-label fw-bold">Deposit
+                                                    No :
+                                                </label>
+                                                <!-- this == catch element , customerpayment == object name , deposit_no == property name -->
+                                                <input type="text" class="form-control" id="textDepositNo"
+                                                    onkeyup="textValidator(this, '^([0-9]*)$', 'deposit_no');"
+                                                    data-bs-toggle="tooltip" data-bs-placement="top"
+                                                    title="Enter Deposit No">
+                                                <div class="note">Enter Deposit No</div>
+                                            </div>
+                                            <div class="col-4" id="fullDepositDateTime">
+                                                <label for="depositDate" class="form-label fw-bold">Deposit
+                                                    Date Time
+                                                    :</label>
+                                                <!-- onkeydown="return false"  ======== can't type on date field -->
+                                                <!-- this == catch element , customerpayment == object name , deposit_datetime == property name -->
+                                                <input onkeydown="return false"
+                                                    onchange="dateValidator(this,'customerpayment','deposit_datetime')"
+                                                    type="datetime-local" class="form-control" id="depositDate"
+                                                    data-bs-toggle="tooltip" data-bs-placement="top"
+                                                    title="Select Correct Date">
+                                                <div class="note">Select Date</div>
+                                            </div>
+                                        </div>
+                                        <!-- transfer no / transfer date time / deposite no / deposite date end -->
+                                        <div class="row mt-1 p-1">
+                                            <!--  check no / check date start -->
+                                            <div class="col-2" id="fullCheckNo">
+                                                <label for="textCheckNo" class="form-label fw-bold">Check No :
+                                                </label>
+                                                <!-- this == catch element , customerpayment == object name , check_no == property name -->
+                                                <input type="text" class="form-control" id="textCheckNo"
+                                                    onkeyup="textValidator(this, '^([0-9]*)$', 'check_no');"
+                                                    data-bs-toggle="tooltip" data-bs-placement="top"
+                                                    title="Enter Check No">
+                                                <div class="note">Enter Check No</div>
+                                            </div>
+                                            <div class="col-2" id="fullCheckDate">
+                                                <label for="checkDate" class="form-label fw-bold">Check Date
+                                                    :</label>
+                                                <!-- onkeydown="return false"  ======== can't type on date field -->
+                                                <!-- this == catch element , customerpayment == object name , check_date == property name -->
+                                                <input onkeydown="return false"
+                                                    onchange="dateValidator(this,'customerpayment','check_date')"
+                                                    type="date" class="form-control" id="checkDate"
+                                                    data-bs-toggle="tooltip" data-bs-placement="top"
+                                                    title="Select Correct Date">
+                                                <div class="note">Select Date</div>
+                                            </div>
+                                        </div>
+
+                                        <!--  check no / check date end -->
+
+
+                                        <!-- buttons start -->
+                                        <div class="row mt-1 p-1">
+                                            <div class="col-4">
+                                                <button type="button" id="customerpaymentButtonDelete" onclick="let userConfirmRefresh = window.confirm('Do you need to Refresh the form...!');
+                                            if (userConfirmRefresh) {
+                                                // call refresh table function
+                                                  refreshCustomerPaymentTable();
+                                                // call refresh form function
+                                                  refreshCustomerPaymentForm();
+                                            }" class="btn btn-danger fw-bold button-height">Clear</button>
+                                            </div>
+                                            <div class="col-4">
+                                                <button type="button" id="customerpaymentButtonSubmit"
+                                                    class="btn btn-success fw-bold button-height"
+                                                    onclick="buttonCustomerPaymentSubmit()">Submit</button>
+                                            </div>
+                                        </div>
+                                        <!-- buttons end -->
+
+                                    </form>
+                                    <!-- form end -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mt-1">
+                            <div class="col-12">
+                                <div class="collapse" id="customerpaymentTableCollapse">
+                                    <div class="card card-body form-background">
+                                        <!--  table start -->
+                                        <table class="table table-striped" id="tableCustomerPayment">
+                                            <thead class="table-primary">
+                                                <th>#</th>
+                                                <th>Customer Payment No</th>
+                                                <th>Pay Method</th>
+                                                <th>Invoice Amount</th>
+                                                <th>Paid Amount</th>
+                                                <th>Balance Amount</th>
+                                                <th>Status</th>
+                                                <th>Modify</th>
+                                                <!-- remove modify for hidden buttons -->
+                                            </thead>
+                                            <tbody id="tableCustomerPaymentBody">
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <!-- table end -->
+                            </div>
+                        </div>
+                        <!-- collapse end -->
+                        <div class="col-1"></div>
+                        <!-- form area end -->
+                    </div>
+
+                </div>
+                <!-- <div class="modal" tabindex="-1" id="madalEmployeeView" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="row mt-1 p-1">
+            <div class="col">
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#employeeFormModal">View Employee
+                    Employee</button>
+    </div>       -->
+                <div class="modal" id="customerpaymentModalView" data-bs-backdrop="static" data-bs-keyboard="false">
+                    <div class="modal-dialog modal-xl">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h1 class="text-warning">View Customer Payment</h1>
+                                <button type="button" class="btn btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <table class="table table-striped table-bordered border-primary table-warning"
+                                            id="customerpaymentTableView">
+                                            <tr>
+                                                <th>Customer Payment No</th>
+                                                <td id="tdCustomerPaymentNo"></td>
+                                            </tr>
+                                            <tr>
+                                                <th>Customer Payment Status</th>
+                                                <td class="p-3 mb-2 bg-gradient-light text-dark"
+                                                    id="tdCustomerPaymentStatus"></td>
+                                            </tr>
+                                            <tr>
+                                                <th>Customer Pay Method</th>
+                                                <td id="tdCustomerPayMethod"></td>
+                                            </tr>
+                                            <tr>
+                                                <th>Customer Payment Invoice Amount</th>
+                                                <td class=" p-3 mb-2 bg-gradient-light text-dark"
+                                                    id="tdCustomerPaymentInvoiceAmount"></td>
+                                            </tr>
+                                            <tr>
+                                                <th>Customer Payment Paid Amount</th>
+                                                <td id="tdCustomerPaymentPaidAmount"></td>
+                                            </tr>
+                                            <tr>
+                                                <th>Customer Payment Balance Amount</th>
+                                                <td class=" p-3 mb-2 bg-gradient-light text-dark"
+                                                    id="tdCustomerPaymentBalanceAmount"></td>
+                                            </tr>
+
+                                        </table>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="modal-footer">
+
+                                <button class="btn btn-info me-1 fw-bold" onclick="buttonPrintRow()">Print</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- before link customerpayment.js  reason =  tablecommon.js use in customerpayment.js-->
+
+        <script src="/script/bar.js"></script>
+        <script src="/script/commonFunction.js"></script>
+        <script src="/script/commonValidator.js"></script>
+        <script src="/script/tablecommon.js"></script>
+        <script src="/uicontroljs/customerpayment.js"></script>
+
+
+</body>
+
+</html>

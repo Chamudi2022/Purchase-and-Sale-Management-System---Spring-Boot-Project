@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<!-- th means thymleaf start (using th to access attributes). file name :: headerFragment is name of the fragment-->
+
+<head th:replace="header :: headerFragment">
+
+
+</head>
+
+<body>
+
+    <!-- navbar start -->
+    <!-- th means thymleaf start (using th to access attributes).   file name and fragment name -->
+    <nav th:replace="topnavbar :: topNavBarFragment">
+
+    </nav>
+    <!-- navbar end -->
+
+    <div class="container-fluid">
+        <div class="row mt-2 p-3 text-center fw-bold bg-info">
+            <div class="col">
+                <h2>Customer Management</h2>
+            </div>
+        </div>
+        <div class="row mt-2 p-1">
+            <div class="col-1"></div>
+            <!-- form area start -->
+            <div class="col-10">
+                <div class="card card-body card-border">
+                    <div class="row mt-1 p-1">
+                        <div class="col-6" id="buttonModify">
+                            <!-- Catching the object set to the window  === fillDataIntoTableThree , fillDataIntoTableFour -->
+                            <button type="button" onclick="customerEdit(window['editob'] , window['editRowIndex'])"
+                                class="btn btn-warning">Edit</button>
+                            <button type="button" onclick="customerDelete(window['editob'] , window['editRowIndex'])"
+                                class="btn btn-danger">Delete</button>
+                            <button type="button" onclick="customerView(window['editob'] , window['editRowIndex'])"
+                                class="btn btn-info">View</button>
+
+                        </div>
+                    </div>
+
+                    <div class="row mt-1 p-1">
+                        <div class="col">
+                            <button class="btn btn-primary" data-bs-toggle="collapse"
+                                data-bs-target="#customerFormCollapse">Customer Form</button>
+                            <button class="btn btn-primary" data-bs-toggle="collapse"
+                                data-bs-target="#customerTableCollapse">Customer Table</button>
+                        </div>
+                    </div>
+                    <div class="row mt-1">
+                        <div class="col-12">
+                            <div class="collapse" id="customerFormCollapse">
+                                <div class="card card-body form-background">
+                                    <!-- form start -->
+                                    <!-- clear onsubmit == reason not use action and method  so, not form submission-->
+                                    <form id="customerForm" onsubmit="return false">
+                                        <!-- required mark start -->
+                                        <div class="row mt-1 p-1 text-end">
+                                            <div class="col">
+                                                <label for="" class="form-label fw-bold">Required <span
+                                                        class="text-danger">*</span></label>
+                                            </div>
+                                        </div>
+                                        <!-- required mark end -->
+                                        <!-- name / status start -->
+                                        <div class="row mt-1 p-1">
+                                            <div class="col-2"></div>
+
+                                            <div class="col-4">
+                                                <label for="textName" class="form-label fw-bold">Name : <span
+                                                        class="text-danger">*</span></label>
+                                                <input type="text" class="form-input form-control"
+                                                    onkeyup="textValidator(this, '^([A-Za-z\\/]{2,20}[.]?[\\s]?)+$', 'customer', 'name')"
+                                                    id="textName" placeholder="Enter Name" required
+                                                    data-bs-toggle="tooltip" data-bs-placement="top" title="Enter Name"
+                                                    </div>
+                                                <div class="note">ex: Chamudi Navodya </div>
+                                            </div>
+
+                                            <div class="col-4">
+                                                <label for="selectStatus" class="form-label fw-bold">Status : <span
+                                                        class="text-danger">*</span></label>
+                                                <!-- this == catch element , customer == object name , status == property name -->
+                                                <select name="" id="selectStatus" class="form-select" required
+                                                    data-bs-toggle="tooltip" data-bs-placement="top"
+                                                    title="Select Correct Status"
+                                                    onchange="dynamicValidator(this,'customer','customerstatus_id')">
+
+                                                </select>
+                                                <div class="note">Ex: Active</div>
+                                            </div>
+
+                                            <div class="col-2"></div>
+                                        </div>
+
+                                        <!-- name / status end -->
+
+                                        <!-- email / land no / mobile no start -->
+                                        <div class="row mt-1 p-1">
+                                            <div class="col-4">
+                                                <label for="emailEmail" class="form-label fw-bold">Email : <span
+                                                        class="text-danger">*</span></label>
+                                                <input type="email" class="form-control" id="emailEmail"
+                                                    placeholder="Enter Email"
+                                                    onkeyup="textValidator(this,'^[A-Za-z0-9\\.$]{5,20}[@][a-z]{4,8}[.][a-z]{2,4}$' , 'customer' , 'email')"
+                                                    required data-bs-toggle="tooltip" data-bs-placement="top"
+                                                    title="Enter Valid Email">
+                                                <!-- this == catch element , customer == object name , email == property name -->
+                                                <div class="note">Ex : chamudi.nc@gmail.com</div>
+                                            </div>
+                                            <div class="col-4">
+                                                <label for="textLandNo" class="form-label fw-bold">Land No :
+                                                </label>
+                                                <!-- this == catch element , customer == object name , land == property name -->
+                                                <input type="text" class="form-control" id="textLandNo"
+                                                    placeholder="Enter Your Land No" data-bs-toggle="tooltip"
+                                                    data-bs-placement="top" title="Enter Valid Land No"
+                                                    onkeyup="textValidator(this, '^[0][12345689][0-9]{8}$', 'customer','landno')">
+                                                <!-- this == catch element , customer == object name , note == property name -->
+                                                <div class="note">0xxxxxxxxx</div>
+                                            </div>
+
+                                            <div class="col-4">
+                                                <label for="textMobileNo" class="form-label fw-bold">Mobile No : <span
+                                                        class="text-danger">*</span></label>
+                                                <!-- this == catch element , customer == object name , mobile == property name -->
+                                                <input type="text" class="form-control" id="textMobileNo"
+                                                    onkeyup="textValidator(this , '^[0][7][01245678][0-9]{7}$' ,'customer','mobileno')"
+                                                    placeholder="Enter Your Mobile No" required data-bs-toggle="tooltip"
+                                                    data-bs-placement="top" title="Enter Valid Mobile No">
+                                                <div class="note">07xxxxxxxx</div>
+                                            </div>
+
+                                        </div>
+
+                                        <!-- email / land no / mobile no end -->
+
+                                        <!-- Address / note start -->
+                                        <div class="row mt-1 p-1">
+                                            <div class="col-6">
+                                                <label for="textareaAddress" class="form-label fw-bold">Address : <span
+                                                        class="text-danger">*</span></label>
+                                                <textarea id="textareaAddress" class="form-control"
+                                                    placeholder="Enter Address" required
+                                                    onkeyup="textValidator(this, '^([A-Za-z0-9\\/]{1,20}[,][\\s])+([A-Z][a-z]{2,20}[.])$', 'customer','address')"></textarea>
+                                                <div class="note">Enter Your Address</div>
+                                            </div>
+                                            <!--    +  one or more,  \\s  space,  ? 0 or 1 -->
+
+                                             <div class="col-4">
+                                                <label for="textNic" class="form-label fw-bold">NIC : <span
+                                                        class="text-danger">*</span></label>
+                                                <input type="text" class="form-control" id="textNic"
+                                                     onkeyup="textValidator(this,'^[0-9]{12}|[0-9]{9}[Vv]{1}$' , 'customer' , 'nic')" required data-bs-toggle="tooltip"
+                                                    data-bs-placement="top" title="Enter Valid Nic">
+                                                <div class="note">Ex : 200150401418 or 996537845V</div>
+                                            </div>
+
+                                            <!-- <div class="col-6">
+                                                <label for="textareaNote" class="form-label fw-bold">Note : <span
+                                                        class="text-danger">(Optional)</span></label>
+                                                <textarea name="" id="textareaNote" class="form-control"
+                                                    onkeyup="textValidator(this, '^([A-Za-z0-9\\/]{1,20}[.]?[\\s]?)+$', 'customer', 'note')"></textarea>
+                                                <div class="note">If you like enter note. You an write here !</div>
+                                            </div> -->
+                                        </div>
+                                        <!-- Address / note end -->
+
+                                        <!-- buttons start -->
+                                        <div class="row mt-1 p-1">
+                                            <div class="col-4">
+                                                <button type="button" id="customerButtonClear" onclick="let userConfirmRefresh = window.confirm('Do you need to Refresh the form...!');
+                                            if (userConfirmRefresh) {
+                                                // call refresh table function
+                                                  refreshCustomerTable();
+                                                // call refresh form function
+                                                  refreshCustomerForm();
+                                            }" class="btn btn-danger fw-bold button-height">Clear</button>
+                                            </div>
+                                            <div class="col-4">
+                                                <button type="button" id="customerButtonEdit"
+                                                    class="btn btn-warning fw-bold button-height"
+                                                    onclick="buttonCustomerEdit()">Edit</button>
+                                            </div>
+                                            <div class="col-4">
+                                                <button type="button" id="customerButtonSubmit"
+                                                    class="btn btn-success fw-bold button-height"
+                                                    onclick="buttonCustomerSubmit()">Submit</button>
+                                            </div>
+                                        </div>
+                                        <!-- buttons end -->
+
+                                    </form>
+                                    <!-- form end -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="row mt-1">
+                        <div class="col-12">
+                            <div class="collapse" id="customerTableCollapse">
+                                <div class="card card-body form-background">
+                                    <!--  table start -->
+                                    <table class="table table-striped" id="tableCustomer">
+                                        <thead class="table-primary">
+                                            <th>#</th>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Mobile No</th>
+                                            <th>Address</th>
+                                            <th>Status</th>
+                                            <th>Nic</th>
+                                            <th>Modify</th>
+                                        </thead>
+                                        <tbody id="tableCustomerBody">
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <!-- table end -->
+                        </div>
+                    </div>
+                    <!-- collapse end -->
+
+                    <div class="col-1"></div>
+                    <!-- form area end -->
+                </div>
+
+            </div>
+
+            <div class="modal" id="customerModalView" data-bs-backdrop="static" data-bs-keyboard="false">
+                <div class="modal-dialog modal-xl">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="text-warning">View Customer</h1>
+                            <button type="button" class="btn btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="crad">
+                                <div class="card-body">
+                                    <table class="table table-striped table-bordered border-primary table-warning"
+                                        id="customerTableView">
+                                        <tr>
+                                            <th>Customer Name</th>
+                                            <td id="tdCustomerName"></td>
+                                        </tr>
+                                        <tr>
+                                            <th>Customer Status</th>
+                                            <td class="p-3 mb-2 bg-gradient-light text-dark" id="tdCustomerStatus">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th>Customer Email</th>
+                                            <td id="tdCustomerEmail"></td>
+                                        </tr>
+                                        <tr>
+                                            <th>Customer Land No</th>
+                                            <td class="p-3 mb-2 bg-gradient-light text-dark" id="tdCustomerLandNo">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th>Customer Mobile No</th>
+                                            <td id="tdCustomerMobileNo">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th>Customer Address</th>
+                                            <td class="p-3 mb-2 bg-gradient-light text-dark" id="tdCustomerAddress">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th>Customer Note</th>
+                                            <td id="tdCustomerNote">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th>Customer Added Date Time</th>
+                                            <td id="tdCustomerAddedDateTime"></td>
+                                        </tr>
+                                        <tr>
+                                            <th>Customer Added User</th>
+                                            <td id="tdCustomerAddedUser"></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-info me-1 fw-bold" onclick="buttonPrintRow()">Print</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- before link customer.js  reason =  tablecommon.js use in customer.js-->
+
+    <script src="/script/bar.js"></script>
+    <script src="/script/commonFunction.js"></script>
+    <script src="/script/commonValidator.js"></script>
+    <script src="/script/tablecommon.js"></script>
+    <script src="/uicontroljs/customer.js"></script>
+     <script src="/script/validation.js"></script>
+
+
+</body>
+
+</html>

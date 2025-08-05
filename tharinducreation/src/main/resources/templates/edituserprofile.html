@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<!-- th means thymleaf start (using th to access attributes). file name :: headerFragment is name of the fragment-->
+
+<head th:replace="header :: headerFragment">
+
+
+</head>
+
+<body>
+
+    <!-- navbar start -->
+    <!-- th means thymleaf start (using th to access attributes).   file name and fragment name -->
+    <nav th:replace="topnavbar :: topNavBarFragment">
+
+    </nav>
+    <!-- navbar end -->
+
+    <div class="container-fluid">
+        <div class="row mt-2 p-3 text-center fw-bold bg-info">
+            <div class="col">
+                <h2>Edit User Profile</h2>
+            </div>
+        </div>
+        <div class="row mt-2 p-1">
+            <div class="col-1"></div>
+            <!-- form area start -->
+            <div class="col-10">
+                <div class="card card-body card-border">
+                    <div class="row mt-1">
+                        <div class="col-1"></div>
+                        <div class="col-10">
+                            <div class="card card-body form-background">
+                                <!-- form start -->
+                                <!-- clear onsubmit == reason not use action and method  so, not form submission-->
+                                <form id="editUserProfileForm" onsubmit="return false">
+                                    <!-- user photo start -->
+                                    <div class="row mt-1 p-1">
+                                        <div class="col">
+                                            <label for="textPhoto" class="form-label fw-bold">User Photo</label>
+                                            <div class="input-group">
+                                                <!-- me button eka haraha file element eka trigger karanawa. then file browser option eka active we -->
+                                                <button onclick="fileUserPhoto.click()" type="button"
+                                                    class="btn btn-success">Select Photo</button>
+                                                <button type="button" class="btn btn-info">Clear</button>
+                                            </div>
+                                            <!-- onchange magin photo eka upload karanawa -->
+                                            <!-- me object eka,table name,property name, Item Photo Review's id -->
+                                            <input
+                                                onchange="fileValidator(this,'lgUser','user_photo',imgUserPhotoPreview)"
+                                                class="d-none" type="file" id="fileUserPhoto">
+                                            <!-- file eka read karanna file tag ekak aniwaryen oni.(file eka upload kirimata) -->
+                                        </div>
+                                        <div class="col">
+                                            <label for="textPhoto" class="form-label fw-bold">User Photo
+                                                Review</label>
+                                            <br>
+                                            <img id="imgUserPhotoPreview" src="images/glass glue.jpg"
+                                                class="w-50 h-50 rounded circle" alt="">
+                                        </div>
+                                    </div>
+
+                                    <!-- username start -->
+                                    <div class="row mt-2">
+                                        <div class="col-2"></div>
+                                        <div class="col-4">
+                                            <label for="textUserName" class="col-4 form-label fw-bold">User Name :
+                                        </div>
+                                        <!-- this == catch element , lgUser == object name , username == property name -->
+                                        <div class="col-4">
+                                            <input type="text" readonly disabled
+                                                onkeyup="textValidator(this,'^[A-Za-z0-9]{5,20}$','lgUser','username')"
+                                                placeholder="Enter User Name" id="textUserName"
+                                                class="form-control"><button class="btn"
+                                                onclick="textUserName.removeAttribute('readonly');textUserName.removeAttribute('disabled');"><i
+                                                    class="fa-duotone fa-regular fa-pen-to-square"></i></button>
+                                            <div class="col-2"></div>
+                                        </div>
+                                    </div>
+                                    <!-- username end -->
+
+                                    <table>
+                                        <thead></thead>
+                                        <tbody>
+                                            <tr>
+                                                <th>User Password:</th>
+                                                <td id="userPassword">
+                                                    <input type="password" class="form-control" id="passwordOldPassword"
+                                                        readonly disabled placeholder="Enter Old Password"
+                                                        onkeyup="textValidator(this,'^[A-Za-z0-9\\.$^]{5,10}$','lgUser','oldpassword');">
+
+                                                    <input type="password" class="form-control d-none"
+                                                        id="passwordNewPassword" placeholder="Enter New Password"
+                                                        onkeyup="textValidator(this,'^[A-Za-z0-9\\.$^]{5,10}$' , 'lgUser' , 'newpassword');">
+
+                                                    <input type="password" class="form-control d-none"
+                                                        id="rePasswordPassword" placeholder="Enter New Password Again"
+                                                        onkeyup="passwordValidator()">
+                                                </td>
+
+                                                <td>
+                                                    <button class="btn"
+                                                        onclick="passwordOldPassword.removeAttribute('readonly');passwordOldPassword.removeAttribute('disabled');passwordNewPassword.classList.remove('d-none');rePasswordPassword.classList.remove('d-none');"><i
+                                                            class="fa-duotone fa-regular fa-pen-to-square"></i></button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+
+                                    <!-- email start -->
+                                    <div class="row mt-2">
+                                        <div class="col-2"></div>
+                                        <div class="col-4">
+                                            <label for="emailEmail"
+                                                class="col-4 form-label fw-bold readonly disabled">User Email
+                                                :
+                                        </div>
+                                        <div class="col-4">
+                                            <input type="email" class="form-control" id="emailEmail"
+                                                placeholder="Enter Email"
+                                                onkeyup="textValidator(this,'^[A-Za-z0-9\\.$]{5,20}[@][a-z]{4,8}[.][a-z]{2,4}$' , 'lgUser' , 'email')"><button
+                                                class="btn"
+                                                onclick="emailEmail.removeAttribute('readonly');emailEmail.removeAttribute('disabled');"><i
+                                                    class="fa-duotone fa-regular fa-pen-to-square"></i></button>
+                                            <!-- this == catch element , user == object name , email == property name -->
+                                            <div class="note">Ex : chamudi.nc@gmail.com</div>
+                                        </div>
+                                        <div class="col-2"></div>
+                                    </div>
+                                    <!-- email end -->
+
+                                    <!-- buttons start -->
+                                    <div class="row mt-1 p-1">
+                                        <div class="col-4">
+                                            <button type="button" id="editUserProfileButtonClear" onclick="let userConfirmRefresh = window.confirm('Do you need to Refresh the form...!');
+                                            if (userConfirmRefresh) {
+                                                // call refresh form function
+                                                  refreshEditUserProfileForm();
+                                            }" class="btn btn-danger fw-bold button-height">Clear</button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button type="button" id="editUserProfileButtonSubmit"
+                                                class="btn btn-success fw-bold button-height"
+                                                onclick="buttonUserProfileSubmit()">Save Changes</button>
+                                        </div>
+                                    </div>
+                                    <!-- buttons end -->
+
+                                </form>
+                                <!-- form end -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-1"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+
+    <!-- before link edituserprofile.js  reason =  tablecommon.js use in edituserprofile.js-->
+
+    <script src="/script/bar.js"></script>
+    <script src="/script/commonFunction.js"></script>
+    <script src="/script/commonValidator.js"></script>
+    <script src="/script/tablecommon.js"></script>
+    <script src="/uicontroljs/edituserprofile.js"></script>
+
+
+</body>
+
+</html>

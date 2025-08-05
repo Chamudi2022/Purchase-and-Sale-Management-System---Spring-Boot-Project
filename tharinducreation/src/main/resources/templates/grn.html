@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- th means thymleaf start (using th to access attributes). file name :: headerFragment is name of the fragment-->
+
+<head th:replace="header :: headerFragment">
+
+
+</head>
+
+<body>
+
+    <!-- navbar start -->
+    <!-- th means thymleaf start (using th to access attributes).   file name and fragment name -->
+    <nav th:replace="topnavbar :: topNavBarFragment">
+
+
+    </nav>
+    <!-- navbar end -->
+
+    <div class="container-fluid">
+        <div class="row mt-2 p-3 text-center fw-bold bg-info">
+            <div class="col">
+                <h2>GRN Management</h2>
+            </div>
+        </div>
+        <div class="row mt-2 p-1">
+            <div class="col-1"></div>
+            <!-- form area start -->
+            <div class="col-10">
+                <div class="card card-body card-border">
+                    <div class="row mt-1 p-1">
+                        <div class="col-6" id="buttonModify">
+                            <!-- Catching the object set to the window  === fillDataIntoTableThree , fillDataIntoTableFour -->
+                            <button type="button" onclick="grnView(window['editob'] , window['editRowIndex'])"
+                                class="btn btn-info">View</button>
+
+                        </div>
+                    </div>
+
+                    <div class="row mt-1 p-1">
+                        <div class="col">
+                            <button class="btn btn-primary" data-bs-toggle="collapse"
+                                data-bs-target="#grnFormCollapse">Grn Form</button>
+
+                            <button class="btn btn-primary" data-bs-toggle="collapse"
+                                data-bs-target="#grnTableCollapse">Grn Table</button>
+                        </div>
+                    </div>
+
+                    <div class="row mt-1">
+                        <div class="col-12">
+
+                            <div class="collapse" id="grnFormCollapse">
+                                <div class="card card-body form-background">
+
+                                    <!-- form start -->
+                                    <!-- clear onsubmit == reason not use action and method  so, not form submission-->
+                                    <form id="formGrn" onsubmit="return false">
+                                        <!-- required mark start -->
+                                        <div class="row mt-1 p-1 text-end">
+                                            <div class="col">
+                                                <label for="" class="form-label fw-bold">Required <span
+                                                        class="text-danger">*</span></label>
+                                            </div>
+                                        </div>
+                                        <!-- required mark end -->
+
+
+                                        <!-- supplier / purchase order / status start -->
+
+                                        <div class="row mt-1 p-1">
+                                            <div class="col-4">
+                                                <label for="selectSupplier" class="form-label fw-bold">Supplier : <span
+                                                        class="text-danger">*</span></label>
+                                                <!-- this == catch element , purchaseorder == object name , name == property name -->
+                                                <select id="selectSupplier" class="form-select" required
+                                                    data-bs-toggle="tooltip" data-bs-placement="top"
+                                                    title="Select Correct Supplier"
+                                                    onchange="dynamicValidator(this,'grn','supplier_id');filterSupplierOrderBySupplier();">
+
+                                                </select>
+                                                <div class="note">Select Your Supplier</div>
+                                            </div>
+
+                                            <!-- purchase order start -->
+
+                                            <div class="col-4">
+                                                <label for="selectPurchaseOrder" class="form-label fw-bold">Purchase
+                                                    Order :
+                                                    <span class="text-danger">*</span></label>
+                                                <!-- this == catch element , grn == object name , purchaseorder_id == property name -->
+                                                <select id="selectPurchaseOrder" class="form-select" required
+                                                    data-bs-toggle="tooltip" data-bs-placement="top"
+                                                    title="Select Purchase Order"
+                                                    onchange="dynamicValidator(this,'grn','purchaseorder_id')">  
+
+                                                </select>
+                                                <div class="note"></div>
+                                            </div>
+
+                                            <!-- purchase order end -->
+
+                                            <div class="col-4">
+                                                <label for="selectStatus" class="form-label fw-bold">Status : <span
+                                                        class="text-danger">*</span></label>
+                                                <!-- this == catch element , grn == object name , grnstatus_id == property name -->
+                                                <select id="selectStatus" class="form-select" required
+                                                    data-bs-toggle="tooltip" data-bs-placement="top"
+                                                    title="Select Correct Status"
+                                                    onchange="dynamicValidator(this,'grn','grnstatus_id')">
+
+                                                </select>
+                                                <div class="note">Select Your Status</div>
+                                            </div>
+                                        </div>
+                                        <!-- supplier / purchase order / status end -->
+
+                                        <!-- supplier invoice no / recieved date / note start -->
+                                        <div class="row mt-2">
+                                            <div class="col-4">
+                                                <label for="textSupplierInvoiceNo" class="form-label fw-bold">Supplier
+                                                    Bill No : <span class="text-danger">*</span>
+                                                </label>
+                                                <!-- this == catch element , grn == object name , supplierinvoiceno == property name -->
+                                                <input type="text" class="form-control" id="textSupplierInvoiceNo"
+                                                    onkeyup="textValidator(this, '^([B]{1}[0]{5}[1-9]{1})$','grn','supplierinvoiceno');"
+                                                    data-bs-toggle="tooltip" data-bs-placement="top"
+                                                    title="Enter Supplier Bill No">
+                                                <div class="note">Enter Supplier Bill No</div>
+                                            </div>
+                                            <div class="col-4">
+                                                <label for="dateDate" class="form-label fw-bold">Recieved Date : <span
+                                                        class="text-danger">*</span></label>
+                                                <!-- onkeydown="return false"  ======== can't type on date field -->
+                                                <!-- this == catch element , grn == object name , recievedate == property name -->
+                                                <input onkeydown="return false"
+                                                    onchange="dateValidator(this,'grn','recievedate')" type="date"
+                                                    class="form-control" id="dateDate" required data-bs-toggle="tooltip"
+                                                    data-bs-placement="top" title="Select Correct Date">
+                                                <div class="note">Select Date</div>
+                                            </div>
+                                            <!-- <div class="col-4">
+                                                <label for="textareaNote" class="form-label fw-bold">Note : <span
+                                                        class="text-danger">(Optional)</span></label>
+                                                <textarea name="" id="textareaNote" class="form-control"
+                                                    onkeyup="textValidator(this, '^([A-Za-z0-9\\/]{1,20}[.]?[\\s]?)+$', 'grn', 'note')"></textarea>
+                                                <div class="note">If you like enter note. You an write here !</div>
+                                            </div> -->
+
+                                        </div>
+
+                                        <!-- supplier invoice no / recieved date / note end -->
+
+                                        <hr>
+
+                                        <!-- inner form start -->
+                                        <div class="card card-body card-border">
+                                            <div class="row mt-2">
+                                                <div class="col-3">
+                                                    <label for="selectItem" class="form-label fw-bold">Item :</label>
+                                                    <!-- this == catch element , grnHasItem == object name , name == property name -->
+                                                    <select id="selectItem" class="form-select" data-bs-toggle="tooltip"
+                                                        data-bs-placement="top" title="Select Correct Item"
+                                                        onchange="dynamicValidator(this,'grnHasItem','item_id'); checkItemExt(); textUnitPrice.value = parseFloat(JSON.parse(this.value).saleprice).toFixed(2); 
+                                                 textUnitPrice.style.border = '3px dashed green';grnHasItem.unitprice=textUnitPrice.value;">
+                                                        <!-- parseFloat kare decimal walata convert karanna , toFixed(2) kare dashamasthana 2kak thiyanna oni nisa -->
+                                                        <!--customerorderHasItem.unitprice=textUnitPrice.value meken kare bind kirima  -->">
+                                                        <!-- item ekak select karama ema item ekata adala unit price eka unit price drop down ekata auto enawa -->
+
+                                                    </select>
+                                                    <div class="note">Enlargement printing paper roll</div>
+                                                </div>
+                                                <div class="col-3">
+                                                    <label for="textUnitPrice" class="form-label fw-bold">Unit Price
+                                                        :</label>
+                                                    <input type="text" class="form-input form-control"
+                                                        id="textUnitPrice"
+                                                        onkeyup="textValidator(this, '^(([1-9][0-9]{0,5})|([1-9][0-9]{0,5}[.]{0,1}[0-9]{2}))$', 'grnHasItem', 'unitprice')"
+                                                        placeholder="Enter Unit Price" data-bs-toggle="tooltip"
+                                                        data-bs-placement="top" title="Enter Unit Price" </div>
+                                                    <div class="note">10000.00</div>
+                                                </div>
+                                                <div class="col-3">
+                                                    <label for="textQuantity" class="form-label fw-bold">Quantity :
+                                                    </label>
+                                                    <!-- this == catch element , grnHasItem == object name , quantity == property name -->
+                                                    <input type="text" class="form-control" id="textQuantity"
+                                                        onkeyup="textValidator(this, '^([1-9][0-9]{0,3})$', 'grnHasItem', 'quantity'); generateLinePrice();"
+                                                        data-bs-toggle="tooltip" data-bs-placement="top"
+                                                        title="Enter Quantity">
+                                                    <div class="note">Enter Quantity</div>
+                                                </div>
+                                                <div class="col-3">
+                                                    <label for="textLinePrice" class="form-label fw-bold">Line Price
+                                                        :</label>
+                                                    <input type="text" class="form-input form-control"
+                                                        id="textLinePrice"
+                                                        onkeyup="textValidator(this, '^(([1-9][0-9]{0,5})|([1-9][0-9]{0,5}[.]{0,1}[0-9]{2}))$', 'grnHasItem', 'lineprice')"
+                                                        placeholder="Enter Line Price" data-bs-toggle="tooltip"
+                                                        data-bs-placement="top" title="Enter Line Price" </div>
+                                                    <div class="note">10000.00</div>
+                                                </div>
+
+                                            </div>
+
+
+                                            <!-- inner form button start -->
+                                            <div class="row mt-2">
+                                                <div class="col-4">
+                                                    <button type="button" id="grnInnerButtonDelete" onclick="var userConfirmRefresh = window.confirm('Do you need to Refresh the form...!');
+                                        if (userConfirmRefresh) {
+                                            // call refresh table function
+                                             // refreshPurchaseorderInnerTable();
+                                            // call refresh form function
+                                              refreshGrnInnerForm();
+                                        }" class="btn btn-danger fw-bold button-height">Clear</button>
+                                                </div>
+                                                <div class="col-4">
+                                                    <button type="button" id="grnInnerButtonEdit"
+                                                        class="btn btn-warning fw-bold button-height"
+                                                        onclick="buttonGrnInnerEdit()">Edit</button>
+                                                </div>
+                                                <div class="col-4">
+                                                    <button type="button" id="grnInnerButtonSubmit"
+                                                        class="btn btn-success fw-bold button-height"
+                                                        onclick="buttonGrnInnerSubmit()">Submit</button>
+                                                </div>
+                                            </div>
+                                            <!-- inner form button end -->
+
+                                            <!-- inner table start -->
+                                            <div class="row mt-1">
+                                                <div class="col">
+                                                    <div class="card card-body">
+                                                        <table class="table table-striped" id="tableGrninner">
+                                                            <thead class="table-primary">
+                                                                <th>#</th>
+                                                                <th>Item Name</th>
+                                                                <th>Unit Price</th>
+                                                                <th>Quantity</th>
+                                                                <th>Line Price</th>
+                                                                <th>Modify</th>
+                                                                <!-- remove modify for hidden buttons -->
+                                                            </thead>
+                                                            <tbody id="tableGrnInnerBody">
+
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- inner table end -->
+
+                                        </div>
+                                        <!-- inner form end -->
+                                        <hr>
+
+
+                                        <div class="row mt-2">
+                                            <!-- total amount / discount rate / net amount start -->
+                                            <div class="col-4">
+                                                <label for="textTotalAmount" class="form-label fw-bold">Total Amount :
+                                                    <span class="text-danger">*</span></label>
+                                                <input type="text" class="form-input form-control" id="textTotalAmount"
+                                                    onkeyup="textValidator(this, '^(([1-9][0-9]{0,5})|([1-9][0-9]{0,5}[.]{0,1}[0-9]{2}))$', 'grn', 'totalamount')"
+                                                    placeholder="Enter Total Amount" required data-bs-toggle="tooltip"
+                                                    data-bs-placement="top" title="Enter Total Amount" </div>
+                                                <div class="note">10000.00</div>
+                                            </div>
+                                            <!--    +  one or more,  \\s  space,  ? 0 or 1 -->
+
+                                            <div class="col-4">
+                                                <label for="textDiscountRate" class="form-label fw-bold">Discount Rate
+                                                    :</label>
+                                                <input type="text" class="form-input form-control" id="textDiscountRate"
+                                                    onkeyup="textValidator(this, '^(([1-9][0-9]{0,5})|([1-9][0-9]{0,5}[.]{0,1}[0-9]{2}))$', 'grn', 'discountrate');generateNetAmount();"
+                                                    placeholder="Enter Discount Rate" data-bs-toggle="tooltip"
+                                                    data-bs-placement="top" title="Enter Discount Rate" </div>
+                                                <div class="note">10000.00</div>
+                                            </div>
+
+                                            <div class="col-4">
+                                                <label for="textNetAmount" class="form-label fw-bold">Net Amount
+                                                    :</label>
+                                                <input type="text" class="form-input form-control" id="textNetAmount"
+                                                    onkeyup="textValidator(this, '^(([1-9][0-9]{0,5})|([1-9][0-9]{0,5}[.]{0,1}[0-9]{2}))$', 'grn', 'netamount')"
+                                                    placeholder="Enter Net Amount" data-bs-toggle="tooltip"
+                                                    data-bs-placement="top" title="Enter Net Amount" </div>
+                                                <div class="note">10000.00</div>
+                                            </div>
+                                            <!-- total amount / discount rate / net amount end -->
+                                        </div>
+
+                                        <!-- buttons start -->
+                                        <div class="row mt-1 p-1">
+                                            <div class="col-4">
+                                                <button type="button" id="grnButtonDelete" onclick="let userConfirmRefresh = window.confirm('Do you need to Refresh the form...!');
+                                            if (userConfirmRefresh) {
+                                                // call refresh table function
+                                                  refreshGrnTable();
+                                                // call refresh form function
+                                                  refreshGrnForm();
+                                            }" class="btn btn-danger fw-bold button-height">Clear</button>
+                                            </div>
+                                            <div class="col-4">
+                                                <button type="button" id="grnButtonSubmit"
+                                                    class="btn btn-success fw-bold button-height"
+                                                    onclick="buttonGrnSubmit()">Submit</button>
+                                            </div>
+                                        </div>
+                                        <!-- buttons end -->
+
+                                    </form>
+                                    <!-- form end -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-1">
+                        <div class="col-12">
+                            <div class="collapse" id="grnTableCollapse">
+                                <div class="card card-body form-background">
+                                    <!--  table start -->
+                                    <table class="table table-striped" id="tableGrn">
+                                        <thead class="table-primary">
+                                            <th>#</th>
+                                            <th>Supplier</th>
+                                            <th>Purchase Order</th>
+                                            <th>Supplier Invoice No</th>
+                                            <th>Net Amount</th>
+                                            <th>Status</th>
+                                            <th>Modify</th>
+                                            <!-- remove modify for hidden buttons -->
+                                        </thead>
+                                        <tbody id="tableGrnBody">
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <!-- table end -->
+                        </div>
+                    </div>
+                </div>
+                <!-- collapse end -->
+
+            </div>
+        </div>
+
+        <div class="col-1"></div>
+        <!-- form area end -->
+    </div>
+    </div>
+
+
+    <!-- <div class="modal" tabindex="-1" id="madalEmployeeView" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="row mt-1 p-1">
+            <div class="col">
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#employeeFormModal">View Employee
+                    Employee</button>
+    </div>       -->
+    <div class="modal" id="grnModalView" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="text-warning">View GRN</h1>
+                    <button type="button" class="btn btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="card">
+                        <div class="card-body">
+                            <table class="table table-striped table-bordered border-primary table-warning"
+                                id="grnTableView">
+                                <tr aria-colspan="4">
+                                    <th>Grn No</th>
+                                    <td id="tdGrnNo"></td>
+                                    <th>Grn Supplier Invoice No</th>
+                                    <td class="p-3 mb-2 bg-gradient-light text-dark" id="tdGrnSupplierInvoiceNo"></td>
+                                </tr>
+
+                                <tr aria-colspan="4">
+                                    <th>Grn Supplier</th>
+                                    <td class="p-3 mb-2 bg-gradient-light text-dark" id="tdGrnSupplier"></td>
+                                    <th>Grn Supplier Recieved Date</th>
+                                    <td class="p-3 mb-2 bg-gradient-light text-dark" id="tdGrnReceivedDate"></td>
+                                </tr>
+
+                                <tr aria-colspan="4">
+                                    <th>Grn Purchase Order</th>
+                                    <td id="tdGrnPurchaseOrder"></td>
+                                    <th>Grn Status</th>
+                                    <td class="p-3 mb-2 bg-gradient-light text-dark" id="tdGrnStatus"></td>
+                                </tr>
+
+                                <tr>
+                                    <td colspan="4">
+                                        <table class="table table-striped" id="tablePrintGrninner">
+                                            <thead class="table-primary">
+                                                <th>#</th>
+                                                <th>Item Name</th>
+                                                <th>Unit Price</th>
+                                                <th>Quantity</th>
+                                                <th>Line Price</th>
+
+                                                <!-- remove modify for hidden buttons -->
+                                            </thead>
+                                            <tbody id="tablePrintGrnInnerBody">
+
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+
+
+
+                                <tr>
+                                    <td colspan="2"></td>
+                                    <th>Grn Total Amount</th>
+                                    <td class=" p-3 mb-2 bg-gradient-light text-dark" id="tdGrnTotalAmount">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2"></td>
+                                    <th>Grn Discount Rate Amount</th>
+                                    <td id="tdGrnDiscountRate">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2"></td>
+                                    <th>Grn Net Amount</th>
+                                    <td class=" p-3 mb-2 bg-gradient-light text-dark" id="tdGrnNetAmount">
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+
+                    <button class="btn btn-info me-1 fw-bold" onclick="buttonPrintRow()">Print</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    </div>
+
+    <!-- before link grn.js  reason =  tablecommon.js use in grn.js-->
+
+    <script src="/script/bar.js"></script>
+    <script src="/script/commonFunction.js"></script>
+    <script src="/script/commonValidator.js"></script>
+    <script src="/script/tablecommon.js"></script>
+    <script src="/uicontroljs/grn.js"></script>
+
+
+</body>
+
+</html>

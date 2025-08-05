@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- th means thymleaf start (using th to access attributes). file name :: headerFragment is name of the fragment-->
+
+<head th:replace="header :: headerFragment">
+
+
+</head>
+
+<body>
+
+    <!-- navbar start -->
+    <!-- th means thymleaf start (using th to access attributes).   file name and fragment name -->
+    <nav th:replace="topnavbar :: topNavBarFragment">
+
+
+    </nav>
+    <!-- navbar end -->
+
+    <div class="container-fluid">
+        <div class="row mt-2 p-3 text-center fw-bold bg-info">
+            <div class="col">
+                <h2>Price List Management</h2>
+            </div>
+        </div>
+        <div class="row mt-2 p-1">
+            <div class="col-1"></div>
+            <!-- form area start -->
+            <div class="col-10">
+                <div class="card card-body card-border">
+                    <div class="row mt-1 p-1">
+                        <div class="col-6" id="buttonModify">
+                            <!-- Catching the object set to the window  === fillDataIntoTableThree , fillDataIntoTableFour -->
+                            <button type="button" onclick="priceListEdit(window['editob'] , window['editRowIndex'])"
+                                class="btn btn-warning">Edit</button>
+                            <button type="button" onclick="priceListDelete(window['editob'] , window['editRowIndex'])"
+                                class="btn btn-danger">Delete</button>
+                            <button type="button" onclick="priceListView(window['editob'] , window['editRowIndex'])"
+                                class="btn btn-info">View</button>
+
+                        </div>
+                    </div>
+
+                    <div class="row mt-1 p-1">
+                        <div class="col">
+                            <button class="btn btn-primary" data-bs-toggle="collapse"
+                                data-bs-target="#priceListFormCollapse">Price List Form</button>
+                            <button class="btn btn-primary" data-bs-toggle="collapse"
+                                data-bs-target="#priceListTableCollapse">Price List Table</button>
+                        </div>
+                    </div>
+                    <div class="row mt-1">
+                        <div class="col-12">
+                            <div class="collapse" id="priceListFormCollapse">
+                                <div class="card card-body form-background">
+                                    <!-- form start -->
+                                    <!-- clear onsubmit == reason not use action and method  so, not form submission-->
+                                    <form id="formpriceList" onsubmit="return false">
+                                        <!-- required mark start -->
+                                        <div class="row mt-1 p-1 text-end">
+                                            <div class="col">
+                                                <label for="" class="form-label fw-bold">Required <span
+                                                        class="text-danger">*</span></label>
+                                            </div>
+                                        </div>
+                                        <!-- required mark end -->
+
+
+                                        <!-- valid date / receive date / status start -->
+                                        <div class="row mt-1 p-1">
+                                            <div class="col-4">
+                                                <label for="dateDate" class="form-label fw-bold">Valid Date : <span
+                                                        class="text-danger">*</span></label>
+                                                <!-- onkeydown="return false"  ======== can't type on date field -->
+                                                <!-- this == catch element , pricelist == object name , validdate == property name -->
+                                                <input onkeydown="return false"
+                                                    onchange="dateValidator(this,'pricelist','validdate')" type="date"
+                                                    class="form-control" id="dateDate" required data-bs-toggle="tooltip"
+                                                    data-bs-placement="top" title="Select Correct Date">
+                                                <div class="note">Select Date</div>
+                                            </div>
+
+                                            <div class="col-4">
+                                                <label for="redateDate" class="form-label fw-bold">Received Date :
+                                                    <!-- onkeydown="return false"  ======== can't type on date field -->
+                                                    <!-- this == catch element , pricelist == object name , recceivedate == property name -->
+                                                    <input onkeydown="return false"
+                                                        onchange="dateValidator(this,'pricelist','recceivedate')"
+                                                        type="date" class="form-control" id="redateDate" required
+                                                        data-bs-toggle="tooltip" data-bs-placement="top"
+                                                        title="Select Correct Date">
+                                                    <div class="note">Select Date</div>
+                                            </div>
+                                            <div class="col-4">
+                                                <label for="selectStatus" class="form-label fw-bold">Status : <span
+                                                        class="text-danger">*</span></label>
+                                                <!-- this == catch element , pricelist == object name , name == property name -->
+                                                <select id="selectStatus" class="form-select" required
+                                                    data-bs-toggle="tooltip" data-bs-placement="top"
+                                                    title="Select Correct Status"
+                                                    onchange="dynamicValidator(this,'pricelist','priceliststatus_id')">
+
+                                                </select>
+                                                <div class="note">Select Your Status</div>
+                                            </div>
+
+                                        </div>
+
+                                        <!--  valid date / receive date / status end -->
+
+                                        <!-- supplier / price request / item start -->
+                                        <div class="row mt-1 p-1">
+                                            <div class="col-4">
+                                                <label for="selectSupplier" class="form-label fw-bold">Supplier : <span
+                                                        class="text-danger">*</span></label>
+                                                <!-- this == catch element , pricelist == object name , supplier_id == property name -->
+                                                <select id="selectSupplier" class="form-select" data-bs-toggle="tooltip"
+                                                    data-bs-placement="top" title="Select Correct Supplier" required
+                                                    onchange="dynamicValidator(this,'pricelist','supplier_id');filterSupplierOrderBySupplier()">
+
+                                                </select>
+                                                <div class="note">Thisera Papers Enterprise</div>
+                                            </div>
+
+                                            <div class="col-4">
+                                                <label for="selectPriceRequest" class="form-label fw-bold">Price Request
+                                                    : <span class="text-danger">*</span></label>
+                                                <!-- this == catch element , pricelist == object name , pricerequest_id == property name -->
+                                                <select id="selectPriceRequest" class="form-select"
+                                                    data-bs-toggle="tooltip" data-bs-placement="top"
+                                                    title="Select Correct Price List" required
+                                                    onchange="dynamicValidator(this,'pricelist','pricerequest_id')">
+
+                                                </select>
+                                                <div class="note"></div>
+                                            </div>
+
+                                            <div class="col-4">
+                                                <label for="textItem" class="form-label fw-bold">Item Name :
+                                                    <span class="text-danger">*</span></label>
+                                                <input type="text" class="form-input form-control" id="textItem"
+                                                    placeholder="Enter Item Name" required data-bs-toggle="tooltip"
+                                                    data-bs-placement="top" title="Enter Item Name">
+                                                <div class="note">Ex: Enlargement Printing Paper Roll 12x16 Inch</div>
+
+                                            </div>
+                                            <div class="note"></div>
+                                        </div>
+                                
+                                <!-- supplier / price request / item end -->
+
+                                <!--  unit price / quantity / last price start -->
+                                <div class="row mt-1 p-1">
+                                    <div class="col-3">
+                                        <label for="textUnitPrice" class="form-label fw-bold">Unit Price
+                                            : <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-input form-control" id="textUnitPrice"
+                                            onkeyup="textValidator(this, '^(([1-9][0-9]{0,5})|([1-9][0-9]{0,5}[.]{0,1}[0-9]{2}))$', 'pricelist', 'unitprice')"
+                                            required placeholder="Enter Unit Price" data-bs-toggle="tooltip"
+                                            data-bs-placement="top" title="Enter Unit Price" </div>
+                                        <div class="note">10000.00</div>
+                                    </div>
+
+                                    <div class="col-3">
+                                        <label for="textQuantity" class="form-label fw-bold">Quantity : <span
+                                                class="text-danger">*</span>
+                                        </label>
+                                        <!-- this == catch element , pricelist == object name , quantity == property name -->
+                                        <input type="text" class="form-control" id="textQuantity"
+                                            onkeyup="textValidator(this, '^([1-9][0-9]{0,3})$', 'pricelist', 'quantity');generateLastPrice();"
+                                            required data-bs-toggle="tooltip" data-bs-placement="top"
+                                            title="Enter Quantity">
+                                        <div class="note">Enter Quantity</div>
+                                    </div>
+
+                                    <div class="col-3">
+                                        <label for="textLastPrice" class="form-label fw-bold">Last Price
+                                            : <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-input form-control" id="textLastPrice"
+                                            onkeyup="textValidator(this, '^(([1-9][0-9]{0,5})|([1-9][0-9]{0,5}[.]{0,1}[0-9]{2}))$', 'pricelist', 'lastprice')"
+                                            required placeholder="Enter Last Price" data-bs-toggle="tooltip"
+                                            data-bs-placement="top" title="Enter Last Price" </div>
+                                        <div class="note">10000.00</div>
+                                    </div>
+                                </div>
+                                <!--  unit price / quantity / last price end -->
+                        
+
+                                <!-- note start -->
+                                <!-- <div class="row mt-1 p-1">
+                                            <div class="col-6">
+                                                <label for="textareaNote" class="form-label fw-bold">Note : <span
+                                                        class="text-danger">(Optional)</span></label>
+                                                <textarea name="" id="textareaNote" class="form-control"
+                                                    onkeyup="textValidator(this, '^([A-Za-z0-9\\/]{1,20}[.]?[\\s]?)+$', 'pricelist', 'note')"></textarea>
+                                                <div class="note">If you like enter note. You an write here !</div>
+                                            </div>
+                                        </div> -->
+
+                                <!-- note end -->
+
+                                <!-- buttons start -->
+                                <div class="row mt-1 p-1">
+                                    <div class="col-4">
+                                        <button type="button" id="priceListButtonDelete" onclick="let userConfirmRefresh = window.confirm('Do you need to Refresh the form...!');
+                                            if (userConfirmRefresh) {
+                                                // call refresh table function
+                                                  refreshPriceListTable();
+                                                // call refresh form function
+                                                  refreshPriceListForm();
+                                            }" class="btn btn-danger fw-bold button-height">Clear</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" id="priceListButtonEdit"
+                                            class="btn btn-warning fw-bold button-height"
+                                            onclick="buttonPriceListEdit()">Edit</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" id="priceListButtonSubmit"
+                                            class="btn btn-success fw-bold button-height"
+                                            onclick="buttonPriceListSubmit()">Submit</button>
+                                    </div>
+                                </div>
+                                <!-- buttons end -->
+
+                                </form>
+                                <!-- form end -->
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-1">
+                    <div class="col-12">
+                        <div class="collapse" id="priceListTableCollapse">
+                            <div class="card card-body form-background">
+                                <!--  table start -->
+                                <table class="table table-striped" id="tablePriceList">
+                                    <thead class="table-primary">
+                                        <th>#</th>
+                                        <th>Supplier</th>
+                                        <th>Unit Price</th>
+                                        <th>Quentity</th>
+                                        <th>Last Price</th>
+                                        <th>Status</th>
+                                        <th>Modify</th>
+                                        <!-- remove modify for hidden buttons -->
+                                    </thead>
+                                    <tbody id="tablePriceListBody">
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <!-- table end -->
+                    </div>
+                </div>
+                <!-- collapse end -->
+                <div class="col-1"></div>
+                <!-- form area end -->
+            </div>
+
+        </div>
+        <!-- <div class="modal" tabindex="-1" id="madalEmployeeView" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="row mt-1 p-1">
+            <div class="col">
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#employeeFormModal">View Employee
+                    Employee</button>
+    </div>       -->
+        <div class="modal" id="priceListModalView" data-bs-backdrop="static" data-bs-keyboard="false">
+            <div class="modal-dialog modal-xl">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="text-warning">View Price List</h1>
+                        <button type="button" class="btn btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="crad">
+                            <div class="card-body">
+                                <table class="table table-striped table-bordered border-primary table-warning"
+                                    id="priceListTableView">
+                                    <tr>
+                                        <th>Price List No</th>
+                                        <td id="tdpriceListNo"></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Price List Recieve Date</th>
+                                        <td class="p-3 mb-2 bg-gradient-light text-dark" id="tdpriceListReceiveDate">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>Price List Supplier</th>
+                                        <td id="tdpriceListSupplier"></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Price List Price Request</th>
+                                        <td class=" p-3 mb-2 bg-gradient-light text-dark" id="tdpriceListPriceRequest">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>Price List Status</th>
+                                        <td id="tdpriceListStatus"></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Price List Unit Price</th>
+                                        <td id="tdpriceListUnitPrice"></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Price List Quantity</th>
+                                        <td class=" p-3 mb-2 bg-gradient-light text-dark" id="tdpriceListQuantity">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>Price List Last Price</th>
+                                        <td id="tdpriceListLasttPrice"></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+
+                        <button class="btn btn-info me-1 fw-bold" onclick="buttonPrintRow()">Print</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    </div>
+
+    <!-- before link priceList.js  reason =  tablecommon.js use in priceList.js-->
+
+    <script src="/script/bar.js"></script>
+    <script src="/script/commonFunction.js"></script>
+    <script src="/script/commonValidator.js"></script>
+    <script src="/script/tablecommon.js"></script>
+    <script src="/uicontroljs/priceList.js"></script>
+
+
+</body>
+
+</html>

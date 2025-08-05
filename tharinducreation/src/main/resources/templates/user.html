@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- th means thymleaf start (using th to access attributes). file name :: headerFragment is name of the fragment-->
+
+<head th:replace="header :: headerFragment">
+
+
+<body>
+
+    <!-- navbar start -->
+    <!-- th means thymleaf start (using th to access attributes).   file name and fragment name -->
+    <nav th:replace="topnavbar :: topNavBarFragment">
+
+
+    </nav>
+    <!-- navbar end -->
+
+    <div class="container-fluid">
+        <div class="row mt-1 p-3 bg-info">
+            <div class="col text-center fw-bold">
+                <h2>User Management</h2>
+            </div>
+        </div>
+        <div class="row mt-1 p-1">
+            <div class="col-1"></div>
+            <div class="col-10">
+                <div class="card card-body card-border">
+
+                    <div class="row mt-1 p-1">
+                        <div class="col-6" id="buttonModify">
+                            <!-- Catching the object set to the window  === fillDataIntoTableThree , fillDataIntoTableFour -->
+                            <button type="button" onclick="userEdit(window['editob'] , window['editRowIndex'])"
+                                class="btn btn-warning">Edit</button>
+                            <button type="button" onclick="userDelete(window['editob'] , window['editRowIndex'])"
+                                class="btn btn-danger">Delete</button>
+                            <button type="button" onclick="userView(window['editob'] , window['editRowIndex'])"
+                                class="btn btn-info">View</button>
+
+                        </div>
+                    </div>
+
+                    <div class="row mt-1 p-1">
+                        <div class="col">
+                            <button class="btn btn-primary" data-bs-toggle="collapse"
+                                data-bs-target="#userFormCollapse">User Form</button>
+                            <button class="btn btn-primary" data-bs-toggle="collapse"
+                                data-bs-target="#userTableCollapse">User Table</button>
+                        </div>
+                    </div>
+                    <div class="row mt-1">
+                        <div class="col-12"></div>
+                        <div class="collapse" id="userFormCollapse">
+                            <div class="card card-body form-background">
+                                <!-- form start -->
+                                <!-- clear onsubmit == reason not use action and method  so, not form submission-->
+                                <form onsubmit="return false" id="formUser">
+                                    <!-- required mark start -->
+                                    <div class="row mt-1 p-1 text-end">
+                                        <div class="col">
+                                            <label for="" class="form-label fw-bold">Required <span
+                                                    class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+                                    <!-- required mark end -->
+
+                                    <!-- employee name start -->
+
+
+                                    <div class="row mt-2">
+                                        <div class="col-2"></div>
+                                        <label for="selectEmployee" class="col-4 form-label fw-bold">Employee Name:
+                                            <span class="text-danger">*</span></label>
+                                        <!-- this == catch element , user == object name ,  == property name -->
+                                        <div class="col-4">
+                                            <select required id="selectEmployee"
+                                                onchange="dynamicValidator(this,'user','employee_id')"
+                                                class="form-select" data-bs-toggle="tooltip" data-bs-placement="top"
+                                                title="Select Employee"></select>
+                                        </div>
+                                        <div class="col-2"></div>
+                                    </div>
+                                    <!-- employee name end -->
+
+                                    <!-- username start -->
+                                    <div class="row mt-2">
+                                        <div class="col-2"></div>
+                                        <label for="textUserName" class="col-4 form-label fw-bold">User Name :
+                                            <span class="text-danger">*</span></label>
+                                        <!-- this == catch element , user == object name , username == property name -->
+                                        <div class="col-4">
+                                            <input type="text"
+                                                onkeyup="textValidator(this,'^[A-Za-z0-9]{5,20}$','user','username')"
+                                                required placeholder="Enter User Name" id="textUserName"
+                                                class="form-control" data-bs-toggle="tooltip" data-bs-placement="top"
+                                                title="Select User Name" </div>
+                                            <div class="col-2"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- username end -->
+
+                                    <!-- password start -->
+                                    <div class="row mt-2">
+                                        <div class="col-2"></div>
+                                        <div class="col-4">
+                                            <label for="passwordPassword" class="form-label fw-bold">Password :
+                                                <span class="text-danger">*</span></label>
+                                        </div>
+                                        <div class="col-4">
+                                            <input type="password" class="form-control" id="passwordPassword"
+                                                placeholder="Enter Password" required data-bs-toggle="tooltip"
+                                                data-bs-placement="top" title="Enter Correct Password"
+                                                onkeyup="textValidator(this,'^[A-Za-z0-9\\.$^]{5,10}$' , 'user' , 'password')">
+                                            <!-- this == catch element , user == object name , password == property name -->
+                                            <div class="note">Enter Your Correct Password</div>
+                                        </div>
+
+
+
+                                        <div class="col-2"></div>
+                                    </div>
+
+
+                                    <!-- password end -->
+
+                                    <!-- re type password start -->
+                                    <div class="row mt-2">
+                                        <div class="col-2"></div>
+                                        <div class="col-4">
+                                            <label for="repasswordPassword" class="form-label fw-bold">Re - Password:
+                                                <span class="text-danger">*</span></label>
+                                        </div>
+                                        <div class="col-4">
+                                            <input type="password" class="form-control" id="repasswordPassword"
+                                                placeholder="Enter Password Again" required data-bs-toggle="tooltip"
+                                                data-bs-placement="top" title="Re-Enter Password"
+                                                onkeyup="textValidator(this,'^[A-Za-z0-9\\.$^]{5,10}$' , 'user' , 'password')">
+                                            <!-- this == catch element , user == object name , password == property name -->
+                                            <div class="note">Enter Your Password Again</div>
+                                        </div>
+                                        <div class="col-2"></div>
+                                    </div>
+                                    <!-- re type password end -->
+
+                                    <!-- email start -->
+                                    <div class="row mt-2">
+                                        <div class="col-2"></div>
+                                        <label for="textEmail" class="col-4 form-label fw-bold">Email :
+                                            <span class="text-danger">*</span></label>
+                                        <div class="col-4">
+                                            <input type="email" class="form-control" id="emailEmail"
+                                                placeholder="Enter Email"
+                                                onkeyup="textValidator(this,'^[A-Za-z0-9\\.$]{5,20}[@][a-z]{4,8}[.][a-z]{2,4}$' , 'user' , 'email')"
+                                                required data-bs-toggle="tooltip" data-bs-placement="top"
+                                                title="Enter Valid Email">
+                                            <!-- this == catch element , user == object name , email == property name -->
+                                            <div class="note">Ex : chamudi.nc@gmail.com</div>
+                                        </div>
+                                        <div class="col-2"></div>
+                                    </div>
+                                    <!-- email end -->
+
+                                    <!-- role start -->
+                                    <div class="row mt-2">
+                                        <div class="col-2"></div>
+                                        <label for="textrole" class="form-label fw-bold col-4">Role :
+                                            <span class="text-danger">*</span></label>
+                                        <div id="divRoles" class="col-4">
+                                            <div class="form-check form-check-inline col-4">
+                                                <input type="checkbox" id="chkBoxRole" class="form-check-input"> <label
+                                                    for="chkBoxRole" class="form-check-label fw-bold">Manager:
+                                                </label>
+                                            </div>
+                                            <div class="form-check form-check-inline col-4">
+                                                <input type="checkbox" id="chkBoxRole" class="form-check-input"> <label
+                                                    for="chkBoxRole" class="form-check-label fw-bold">Receptionist:
+                                                </label>
+                                            </div>
+                                            <div class="form-check form-check-inline col-4">
+                                                <input type="checkbox" id="chkBoxRole" class="form-check-input"> <label
+                                                    for="chkBoxRole" class="form-check-label fw-bold">Accountant:
+                                                </label>
+                                            </div>
+                                            <div class="form-check form-check-inline col-4">
+                                                <input type="checkbox" id="chkBoxRole" class="form-check-input"> <label
+                                                    for="chkBoxRole" class="form-check-label fw-bold">Delivery Rider:
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-2"></div>
+                                    </div>
+                                    <!-- role end -->
+
+
+                                    <!-- Note start -->
+                                    <!-- <div class="row mt-2">
+                                        <div class="col-2"></div>
+                                        <label for="textareaNote" class="col-4 form-label fw-bold"> Note:</label>
+                                        <div class="col-4">
+                                            <textarea name="" id="textareaNote" class="form-control"
+                                                onkeyup="textValidator(this, '^([A-Za-z0-9\\/]{1,20}[.]?[\\s]?)+$', 'user', 'note')"></textarea>
+                                            <div class="note">If you like enter note. You an write here !</div>
+                                        </div>
+                                        <div class="col-2"></div>
+                                    </div> -->
+                                    <!--Note  end -->
+
+                                    <!-- Status start-->
+                                    <div class="row mt-2">
+                                        <div class="col-2"></div>
+                                        <label for="selectModule" class="col-4 form-label fw-bold mt-2">User
+                                            Status :
+                                            <span class="text-danger">*</span></label>
+                                        <!-- right walin tag eka daanna oni nisa div block ekak athule damme -->
+                                        <div class="col-4">
+                                            <div class="form-check form-check-inline">
+                                                <input type="checkbox" id="checkBoxUserStatus" onchange="if (this.checked) {
+                                                     labelUserStatus.innerText = 'User Account is Activated'; //changing label
+                                                     user.status = true; //if have the auto set value, so changing property of object. db eken property name eka ganne. boolean nisa true
+
+                                                }else{
+                                                    labelUserStatus.innerText = 'User Account is Not Activated'; //changing label
+                                                    user.status = false; //if have the auto set value, so changing property of object. db eken property name eka ganne. boolean nisa true
+                                                }" checked="checked" class="form-check-input">
+                                                <label for="checkBoxUserStatus" id="labelUserStatus"
+                                                    class="form-check-label fw-bold">User Account
+                                                    is Activated
+                                                </label>
+                                            </div>
+                                            <div class="col-2"></div>
+                                        </div>
+                                        <!-- checked  === tick has been marked in check box -->
+                                    </div>
+                                    <!-- Status end -->
+
+                                    <!-- buttons start -->
+                                    <div class="row mt-1 p-1">
+                                        <div class="col-4">
+                                            <button type="button" id="userButtonDelete" onclick="let userConfirmRefresh = window.confirm('Do you need to Refresh the form...!');
+                                    if (userConfirmRefresh) {
+                                        // call refresh table function
+                                          refreshUserTable();
+                                        // call refresh form function
+                                          refreshUserForm();
+                                    }" class="btn btn-danger fw-bold button-height">Clear</button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button type="button" id="userButtonEdit"
+                                                class="btn btn-warning fw-bold button-height"
+                                                onclick="buttonUserEdit()">Edit</button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button type="button" id="userButtonSubmit"
+                                                class="btn btn-success fw-bold button-height"
+                                                onclick="buttonUserSubmit()">Submit</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- buttons end -->
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- collapse start -->
+                <div class="row mt-1 p-1">
+                    <div class="col-12">
+                        <div class="collapse" id="userTableCollapse">
+                            <div class="card card-body form-background">
+                                <table class="table table-striped" id="tableUser">
+                                    <thead class="table-primary">
+                                        <th>#</th>
+                                        <th>Employee</th>
+                                        <th>User Name</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Status</th>
+                                        <th>Modify</th>
+                                    </thead>
+                                    <tbody id="tableUserBody">
+
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- collapse end -->
+                </div>
+            </div>
+            <div class="col-1"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="userModalView" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="text-warning">View User</h1>
+                    <button type="button" class="btn btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="crad">
+                        <div class="card-body">
+                            <table class="table table-striped table-bordered border-primary table-warning"
+                                id="userTableView">
+                                <tr>
+                                    <th>User Name</th>
+                                    <td id="tdUserName"></td>
+                                </tr>
+                                <tr>
+                                    <th>Email</th>
+                                    <td class=" p-3 mb-2 bg-gradient-light text-dark" id="tdUserEmail"></td>
+                                </tr>
+                                <tr>
+                                    <th>Status</th>
+                                    <td id="tdUserStatus"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-info me-1 fw-bold" onclick="buttonPrintRow()">Print</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- before link user.js  reason =  tablecommon.js use in user.js-->
+
+    <script src="/script/bar.js"></script>
+    <script src="/script/commonFunction.js"></script>
+    <script src="/script/commonValidator.js"></script>
+    <script src="/script/tablecommon.js"></script>
+    <script src="/uicontroljs/user.js"></script>
+
+</body>
+
+</html>

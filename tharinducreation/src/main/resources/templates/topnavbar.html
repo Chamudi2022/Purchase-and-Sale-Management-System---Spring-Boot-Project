@@ -1,0 +1,101 @@
+<!-- top navbar start -->
+          <!-- th means thymleaf start (using th to access attributes). topNavBarFragment is name of the fragment-->
+<nav class="navbar navbar-expand-lg navbar-light bg-primary" th:fragment="topNavBarFragment">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Tharindu Creation</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Home</a>
+          </li>
+         
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Administration
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                     <!-- if type /employee in url. then load employee module -->
+              <li class="Employee"><a class="dropdown-item" href="/employee">Employee Management</a></li>
+              <li class="User"><a class="dropdown-item" href="/user">User Management</a></li>
+              <li class="Privilage"><a class="dropdown-item" href="/privilage">Privilage Management</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Purchase Management
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                      <!-- if type /item in url. then load item module -->
+                     <li class="item"><a class="dropdown-item" href="/item">Item Management</a></li>  
+                     <li class="supplier"><a class="dropdown-item" href="/supplier">Supplier Management</a></li> 
+                     <li class="pricerequest"><a class="dropdown-item" href="/pricerequest">Price Request Management</a></li> 
+                     <li class="pricelist"><a class="dropdown-item" href="/pricelist">Price List Management</a></li> 
+                     <li class="purchaseorder"><a class="dropdown-item" href="/purchaseorder">Purchase Order Management</a></li>
+                     <li class="grn"><a class="dropdown-item" href="/grn">Grn Management</a></li>
+                     <li class="supplierpayment"><a class="dropdown-item" href="/supplierpayment">Supplier Payment Management</a></li>      
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Sale Management
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                     <!-- if type /customer in url. then load customer module -->
+                     <li class="customer"><a class="dropdown-item" href="/customer">Customer Management</a></li>
+                     <li class="customerorder"><a class="dropdown-item" href="/customerorder">Customer Order Management</a></li> 
+                     <li class="customerinvoice"><a class="dropdown-item" href="/customerinvoice">Customer Invoice Management</a></li> 
+                     <li class="customerpayment"><a class="dropdown-item" href="/customerpayment">Customer Payment Management</a></li>
+                     <li class="delivery"><a class="dropdown-item" href="/delivery">Delivery Management</a></li>       
+            </ul>
+          </li>
+           <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Inventory Management
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                     <li class="inventory"><a class="dropdown-item" href="/inventory">Inventory Management</a></li>        
+            </ul>
+          </li>
+           <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Reports
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                     <!-- if type /reportone in url. then load Item Purchase Report -->
+                     <li><a class="dropdown-item" href="/reportone">Item Purchase Report</a></li>
+                     <li><a class="dropdown-item" href="/reporttwo"></a>Item Sale Report</li>  
+                     <li><a class="dropdown-item" href="/reportcustomerpayment"></a>Customer Payment Report</li>
+                     <li><a class="dropdown-item" href="/reportroq"></a>Report Roq</li>
+            </ul>
+          </li>  
+        </ul>
+        <form class="d-flex" role="search">
+          <!-- log unu kenage photo eka -->
+          <img src="images/user.png" id="imgLogUserPhoto" style="width: 40px; height: 40px; border-radius: 100px;" alt="">
+          <!-- me image ekata user photo eka set kirima -->
+
+           <!-- th means thymleaf start (using th to access attributes).  param means url parameter after ? -->
+                             <!-- if this param exisist, so this ui is activated -->
+          <!-- name of the logged user name -->
+          <span class="text-white fw-bold" th:text="${loggedusername}">1234</span> 
+          <!-- should set parameter of loggedusername to the ui -->
+              <!-- doing after implemenation on load of the dashboard (LoginController under @RequestMapping) -->
+          
+          <!-- create logout -->
+          <a class="btn text-white" href="/logout">
+           <i class="fa fa-sign-out" aria-hidden="true"></i>
+          </a>
+           <!-- create profile -->
+          <a class="btn text-white" href="/edituserprofile">
+           <i class="fa-solid fa-circle-user" aria-hidden="true"></i>
+          </a>
+        </form>
+      </div>
+    </div>
+  </nav>
+<!--top navbar end -->

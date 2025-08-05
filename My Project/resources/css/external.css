@@ -1,0 +1,9 @@
+#btnUpdate {
+    background-color: aqua;
+    color: bisque;
+    border: 2px solid rebeccapurple;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    width: 200px;
+    height: 70px;
+}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tharindu Creation : Price Request Management</title>
+    <link rel="image" href="">
+    <!-- link css flie -->
+    <link rel="stylesheet" href="resources/bootstrap-5.2.3-dist/css/bootstrap.min.css">
+    <!-- link js file -->
+    <script src="resources/bootstrap-5.2.3-dist/js/bootstrap.bundle.min.js"></script>
+    <!-- link fontawewam file -->
+    <link rel="stylesheet" href="resources/fontawesome-free-6.4.2/fontawesome-free-6.4.2-web/css/all.css">
+    <link rel="stylesheet" href="resources/css/style.css">
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row mt-1 p-3 text-center bg-info fw-bold">
+            <div class="col">
+                <h2>Price Request Management</h2>
+            </div>
+        </div>
+        <div class="row mt-1 p-1">
+            <div class="col-1"></div>
+            <div class="col-10">
+
+                <div class="card card-body card-border">
+                    <!-- collapse start -->
+                    <div class="row mt-1 p-1">
+                        <div class="col">
+                            <button class="btn btn-primary" data-bs-toggle="collapse"
+                                data-bs-target="#priceRequestFormCollapse">Price Request Form</button>
+                        </div>
+                        <div class="collapse" id="priceRequestFormCollapse">
+                            <div class="card">
+                                <!-- form start -->
+                                <form action="" class="form-background" id="priceRequestForm">
+                                    <!-- required mark start -->
+                                    <div class="row mt-1 p-1 text-end">
+                                        <div class="col">
+                                            <label for="" class="form-label fw-bold">Required <span
+                                                    class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+                                    <!-- required mark end -->
+
+                                    <!-- Supplier start -->
+                                    <div class="row mt-2">
+                                        <div class="col-2"></div>
+                                        <label for="textSupplier" class="form-label fw-bold col-4">Supplier :
+                                            <span class="text-danger">*</span></label>
+                                        <div id="divRoles" class="col-4">
+                                            <div class="form-check form-check-inline">
+                                                <input type="checkbox" id="chkBoxSupplier" class="form-check-input">
+                                                <label for="chkBoxSupplier" class="form-check-label fw-bold">Thisera
+                                                    papers Enterprise
+                                                </label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input type="checkbox" id="chkBoxSupplier" class="form-check-input">
+                                                <label for="chkBoxSupplier" class="form-check-label fw-bold">Global
+                                                    Reach PVT LTD
+                                                </label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input type="checkbox" id="chkBoxSupplier" class="form-check-input">
+                                                <label for="chkBoxSupplier" class="form-check-label fw-bold">Nine
+                                                    Thousand Company
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-2"></div>
+                                    </div>
+                                    <!-- Supplier end -->
+
+                                    <!-- Supplier start -->
+                                    <div class="row mt-2">
+                                        <div class="col-2"></div>
+                                        <label for="dateRequiredDate" class="form-label fw-bold col-4">Required Date :
+                                            <span class="text-danger">*</span></label>
+                                        <div class="col-4">
+                                            <!-- onkeydown="return false"    ======== can't type on date field -->
+                                            <!-- this == catch element , pricerequest == object name , dob == property name -->
+                                            <input onkeydown="return false"
+                                                onchange="dateValidator(this,'pricerequest','dob')" type="date"
+                                                class="form-control" id="dateDate" required data-bs-toggle="tooltip"
+                                                data-bs-placement="top" title="Select Correct Date">
+                                            <div class="note">Select Date</div>
+                                        </div>
+                                        <div class="col-2"></div>
+                                    </div>
+
+
+
+
+                                    <!-- buttons start -->
+                                    <div class="row mt-1 p-1">
+                                        <div class="col-4">
+                                            <button type="button"
+                                                class="btn btn-danger fw-bold button-height">Clear</button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button type="button"
+                                                class="btn btn-warning fw-bold button-height">Edit</button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button type="button"
+                                                class="btn btn-success fw-bold button-height">Submit</button>
+                                        </div>
+                                    </div>
+                                    <!-- buttons end -->
+                                </form>
+                                <!-- form end -->
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <!-- collapse end -->
+                    <div class="row mt-1 p-1">
+                        <!-- collapse start -->
+                        <div class="col">
+                            <button class="btn btn-primary" data-bs-toggle="collapse"
+                                data-bs-target="#priceRequestTableCollapse">Price Request Table</button>
+                        </div>
+                        <div class="collapse" id="priceRequestTableCollapse">
+                            <div class="card card-body">
+                                <table class="table table-striped">
+                                    <thead class="table-primary">
+                                        <th>#</th>
+                                        <th>Supplier Name</th>
+                                        <th>Require Date</th>
+                                        <th>Material List With Quontity</th>
+                                        <th>Modify</th>
+                                    </thead>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- collapse end -->
+                </div>
+
+
+
+
+            </div>
+            <div class="col-1"></div>
+        </div>
+    </div>
+
+</body>
+
+</html>

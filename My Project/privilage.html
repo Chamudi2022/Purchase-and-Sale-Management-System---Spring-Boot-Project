@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tharindu Creation : Privilage Management</title>
+    <link rel="image" href="">
+    <!-- link bs css -->
+    <link rel="stylesheet" href="resources/bootstrap-5.2.3-dist/css/bootstrap.min.css">
+    <!-- link bs js -->
+    <script src="resources/bootstrap-5.2.3-dist/js/bootstrap.bundle.min.js"></script>
+    <!-- link css file -->
+    <link rel="stylesheet" href="resources/css/style.css">
+     <!-- link Jquery js file -->
+     <script src="resources/script/jquery-3.7.1.js"></script>
+     <!-- link datatable css file -->
+     <link rel="stylesheet" href="resources/datatables-2.1.8/datatables.min.css">
+     <!-- link datatable js file -->
+     <script src="resources/datatables-2.1.8/datatables.min.js"></script>
+
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row mt-1 p-3 bg-info text-center fw-bold">
+            <div class="col">
+                <h2>Privilage Management</h2>
+            </div>
+        </div>
+        <!-- form area start -->
+        <div class="row mt-1 p-1">
+            <div class="col-1"></div>
+            <!-- form start -->
+            <div class="col-10">
+                <div class="card card-body card-border">
+                    <div class="row mt-1 p-1">
+                        <div class="col-6" id="buttonModify">
+                            <!-- Catching the object set to the window  === fillDataIntoTableThree , fillDataIntoTableFour -->
+                            <button type="button" onclick="privilageFormReFill(window['editob'] , window['editRowIndex'])"
+                                class="btn btn-warning">Update</button>
+                            <button type="button" onclick="privilageDelete(window['editob'] , window['editRowIndex'])"
+                                class="btn btn-danger">Delete</button>
+                            <button type="button" onclick="privilageView(window['editob'] , window['editRowIndex'])"
+                                class="btn btn-info">View</button>
+
+                        </div>
+                    </div>
+
+                    <!-- collapse start -->
+                    <div class="row mt-1 p-1">
+                        <div class="col">
+                            <button class="btn btn-primary" data-bs-toggle="collapse"
+                                data-bs-target="#privilageFormCollapse">Privilage Form</button>
+                        </div>
+                        <div class="collapse" id="privilageFormCollapse">
+                            <div class="card card-body">
+                                <!-- form start -->
+                                <form action="" class="form-background" id="formPrivilage">
+                                    <!--required mark start  -->
+                                    <div class="row mt-1 p-1 text-end">
+                                        <div class="col">
+                                            <label for="" class="form-label fw-bold">Required <span
+                                                    class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+                                    <!--required mark end  -->
+
+                                    <!-- Role -->
+                            <div class="row mt-2">
+                                <label for="selectRole" class="col-4 form-label fw-bold mt-2">Role <span
+                                        class="text-danger">*</span></label>
+                                <!-- right walin tag eka daanna oni nisa div block ekak athule damme -->
+                                <div class="col-8">
+                                    <select required id="selectRole" class="form-select" onchange="dynamicValidator(this,'privilage','privilage.role_id')"></select>
+                                </div>
+                            </div>
+                            <!-- Role -->
+
+                            <!-- Module -->
+                            <div class="row mt-2">
+                                <label for="selectModule" class="col-4 form-label fw-bold mt-2">Module <span
+                                        class="text-danger">*</span></label>
+                                <!-- right walin tag eka daanna oni nisa div block ekak athule damme -->
+                                <div class="col-8">
+                                    <select required id="selectModule" class="form-select" onchange="dynamicValidator(this,'privilage','privilage.module_id')"></select>
+                                </div>
+                            </div>
+                            <!-- Module -->
+
+                            <!-- Select -->
+                            <div class="row mt-2">
+                                <label for="selectModule" class="col-4 form-label fw-bold mt-2">Select : <span
+                                        class="text-danger">*</span></label>
+                                <!-- right walin tag eka daanna oni nisa div block ekak athule damme -->
+                                <div class="col-8">
+                                    <div class="form-check form-check-inline">
+                                        <input type="checkbox" id="checkBoxSelect" 
+                                        class="form-check-input" onchange="if(this.checked){
+                                          privilage.privi_select = true;      //privilage is a object (js) select is record in db
+                                          labelSelect.innerText = 'Select Privilage Granted';  
+                                        }else{
+                                            privilage.privi_select = false;
+                                            labelSelect.innerText = 'Select Privilage Not Granted';    
+                                        }">
+                                        <label for="checkBoxSelect" id="labelSelect" class="form-check-label fw-bold">Select Privilage
+                                            Granted</label>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <!-- Select -->
+
+                            <!-- Insert -->
+                            <div class="row mt-2">
+                                <label for="selectModule" class="col-4 form-label fw-bold mt-2">Insert : <span
+                                        class="text-danger">*</span></label>
+                                <!-- right walin tag eka daanna oni nisa div block ekak athule damme -->
+                                <div class="col-8">
+                                    <div class="form-check form-check-inline">
+                                        <input type="checkbox" id="checkBoxInsert" class="form-check-input" onchange="if(this.checked){
+                                            privilage.privi_insert = true;   //privilage is a object (js) insert is record in db 
+                                            labelInsert.innerText = 'Insert Privilage Granted';  
+                                          }else{
+                                              privilage.privi_insert = false;
+                                              labelInsert.innerText = 'Insert Privilage Not Granted';    
+                                          }">
+                                        <label for="checkBoxInsert" id="labelInsert" class="form-check-label fw-bold">Insert Privilage
+                                            Granted</label>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <!-- Insert -->
+
+                            <!-- Update -->
+                            <div class="row mt-2">
+                                <label for="selectModule" class="col-4 form-label fw-bold mt-2">Update : <span
+                                        class="text-danger">*</span></label>
+                                <!-- right walin tag eka daanna oni nisa div block ekak athule damme -->
+                                <div class="col-8">
+                                    <div class="form-check form-check-inline">
+                                        <input type="checkbox" id="checkBoxUpdate" class="form-check-input" onchange="if(this.checked){
+                                            privilage.privi_update = true;   //privilage is a object (js) update is record in db 
+                                            labelUpdate.innerText = 'Update Privilage Granted';  
+                                          }else{
+                                              privilage.privi_update = false;
+                                              labelUpdate.innerText = 'Update Privilage Not Granted';    
+                                          }">
+                                        <label for="checkBoxUpdate" id="labelUpdate" class="form-check-label fw-bold">Update
+                                            Privilage
+                                            Granted</label>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <!-- Update -->
+
+                            <!-- Delete -->
+                            <div class="row mt-2">
+                                <label for="selectModule" class="col-4 form-label fw-bold mt-2">Delete : <span
+                                        class="text-danger">*</span></label>
+                                <!-- right walin tag eka daanna oni nisa div block ekak athule damme -->
+                                <div class="col-8">
+                                    <div class="form-check form-check-inline">
+                                        <input type="checkbox" id="checkBoxDelete" class="form-check-input"  onchange="if(this.checked){
+                                            privilage.privi_delete = true;   //privilage is a object (js) delete is record in db 
+                                            labelDelete.innerText = 'Delete Privilage Granted';  
+                                          }else{
+                                              privilage.privi_delete = false;
+                                              labelDelete.innerText = 'Delete Privilage Not Granted';    
+                                          }">
+                                        <label for="checkBoxDelete" id="labelDelete" class="form-check-label fw-bold">Delete
+                                            Privilage
+                                            Granted</label>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <!-- Delete -->
+
+                                    <!-- buttons start -->
+                                    <div class="row mt-1 p-1">
+                                        <div class="col">
+                                            <button type="button"
+                                                class="btn btn-danger fw-bold button-height">Clear</button>
+                                        </div>
+                                        <div class="col">
+                                            <button type="button"
+                                                class="btn btn-warning fw-bold button-height" onclick="buttonPrivilageUpdate()" >Update</button>
+                                        </div>
+                                        <div class="col">
+                                            <button type="button"
+                                                class="btn btn-success fw-bold button-height" onclick="buttonPrivilageSubmit()">Submit</button>
+                                        </div>
+                                    </div>
+                                    <!-- buttons end -->
+                            </div>
+                        </div>
+
+
+                        </form>
+                        <!-- form end -->
+                        <div class="row mt-1">
+                            <div class="col">
+                                <button class="btn btn-primary" data-bs-toggle="collapse"
+                                    data-bs-target="#employeeTableCollapse">Privilage Table</button>
+                            </div>
+                            <div class="collapse" id="employeeTableCollapse">
+                                <div class="card card-body">
+                                    <!--  table start -->
+                                    <table class="table table-striped" id="tablePrivilage">
+                                        <thead class="table-primary">
+                                            <th>#</th>
+                                            <th>Role</th>
+                                            <th>Module</th>
+                                            <th>Select</th>
+                                            <th>Insert</th>
+                                            <th>Update</th>
+                                            <th>Delete</th>
+                                            <th>Modify</th>
+
+                                        </thead>
+                                        <tbody id="tableBodyPrivilage">
+                                           
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+
+        </div>
+
+
+        <div class="col-1"></div>
+    </div>
+    <!-- form area end -->
+    </div>
+
+</body>
+
+  <!-- before link employe.js  reason =  tablecommon.js use in employee.js-->
+
+  <script src="commonFunction.js"></script>
+  <script src="commonValidator.js"></script> -->
+  <!-- <script src="validation.js"></script> -->
+  <script src="tablecommon.js"></script>
+  <script src="privilage.js"></script>
+
+
+</html>

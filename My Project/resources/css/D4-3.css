@@ -1,0 +1,144 @@
+.form-th {
+    color: rgb(23, 6, 159);
+    font-size: large;
+}
+
+.form-td {
+    background-color: darkmagenta;
+    border: 2px solid rgba(170, 255, 0);
+    border-radius: 10px;
+    width: 150px;
+    height: 30px;
+
+}
+
+
+.form-td:hover {
+    background-color: rgba(255, 217, 0, 0.221);
+    width: 180px;
+    height: 50px;
+}
+
+.form-table {
+    background-color: rgba(154, 12, 248, 0.353);
+}
+
+.form-clear {
+    background-color: rgb(255, 0, 0);
+    width: 100px;
+    height: 40px;
+    border-radius: 30px;
+    border: 1px solid;
+    font: bold;
+    font-style: italic;
+    color: blue;
+}
+
+.form-clear:hover {
+    background-color: rgba(255, 1, 1, 0.43);
+    width: 150px;
+    height: 80px;
+}
+
+.form-Edit {
+    background-color: rgb(238, 255, 0);
+    width: 100px;
+    height: 40px;
+    border-radius: 30px;
+    border: 1px solid;
+    font: bold;
+    font-style: italic;
+    color: blue;
+}
+
+.form-Edit:hover {
+    background-color: rgba(255, 225, 1, 0.856);
+    width: 150px;
+    height: 80px;
+}
+
+
+.form-submit {
+    background-color: rgb(18, 201, 5);
+    width: 100px;
+    height: 40px;
+    border-radius: 30px;
+    border: 1px solid;
+    font: bold;
+    font-style: italic;
+    color: rgb(0, 102, 255);
+    
+}
+
+.form-submit:hover {
+    background-color: rgba(52, 244, 148, 0.959);
+    width: 150px;
+    height: 80px;
+}
+
+#fulltable-topic {
+    background-color: cornsilk;
+
+}
+
+#table-border {
+    border-color: blueviolet;
+}
+
+#table-edit {
+    background-color: rgb(238, 255, 0);
+    width: 50px;
+    height: 20px;
+    border-radius: 10px;
+    border: 1px solid;
+    font: bold;
+    font-style: italic;
+    color: blue;
+}
+
+#table-edit:hover {
+    background-color: rgba(255, 225, 1, 0.856);
+    width: 60px;
+    height: 30px;
+}
+
+#table-print {
+    background-color: rgb(18, 201, 5);
+    width: 50px;
+    height: 20px;
+    border-radius: 10px;
+    border: 1px solid;
+    font: bold;
+    font-style: italic;
+    color: blue;
+}
+
+#table-print:hover {
+
+    background-color: rgba(52, 244, 148, 0.959);
+    width: 60px;
+    height: 30px;
+}
+
+#table-delete {
+    background-color: hsl(0, 93%, 47%);
+    width: 50px;
+    height: 20px;
+    border-radius: 30px;
+    border: 1px solid;
+    font: bold;
+    font-style: italic;
+    color: blue;
+}
+
+#table-delete:hover {
+    background-color: rgba(255, 1, 1, 0.43);
+    width: 60px;
+    height: 30px;
+}
+#table-tr{
+    background-color: honeydew;
+}
+.form-option{
+    background-color: aliceblue;
+}

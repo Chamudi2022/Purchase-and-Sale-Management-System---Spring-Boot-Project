@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tharindu Creation : Employee Management</title>
+    <link rel="image" href="">
+    <!-- link css flie -->
+    <link rel="stylesheet" href="resources/bootstrap-5.2.3-dist/css/bootstrap.min.css">
+    <!-- link js file -->
+    <script src="resources/bootstrap-5.2.3-dist/js/bootstrap.bundle.min.js"></script>
+    <!-- link fontawewam file -->
+    <link rel="stylesheet" href="resources/fontawesome-free-6.4.2/fontawesome-free-6.4.2-web/css/all.css">
+    <!-- link css -->
+    <link rel="stylesheet" href="resources/css/style.css">
+    <!-- link Jquery js file -->
+    <script src="resources/script/jquery-3.7.1.js"></script>
+    <!-- link datatable css file -->
+    <link rel="stylesheet" href="resources/datatables-2.1.8/datatables.min.css">
+    <!-- link datatable js file -->
+    <script src="resources/datatables-2.1.8/datatables.min.js"></script>
+
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row mt-2 p-3 text-center fw-bold bg-info">
+            <div class="col">
+                <h2>Employee Management</h2>
+            </div>
+        </div>
+        <div class="row mt-2 p-1">
+            <div class="col-1"></div>
+            <!-- form area start -->
+            <div class="col-10">
+                <div class="card card-body card-border">
+                    <div class="row mt-1 p-1">
+                        <div class="col-6" id="buttonModify">
+                            <!-- Catching the object set to the window  === fillDataIntoTableThree , fillDataIntoTableFour -->
+                            <button type="button" onclick="employeeEdit(window['editob'] , window['editRowIndex'])"
+                                class="btn btn-warning">Edit</button>
+                            <button type="button" onclick="employeeDelete(window['editob'] , window['editRowIndex'])"
+                                class="btn btn-danger">Delete</button>
+                            <button type="button" onclick="employeeView(window['editob'] , window['editRowIndex'])"
+                                class="btn btn-info">View</button>
+
+                        </div>
+                    </div>
+
+                    <div class="row mt-1 p-1">
+                        <div class="col">
+                            <button class="btn btn-primary" data-bs-toggle="collapse"
+                                data-bs-target="#employeeFormCollapse">Employee Form</button>
+                        </div>
+                        <div class="collapse" id="employeeFormCollapse">
+                            <div class="card">
+
+                                <!-- form start -->
+                                <!-- clear onsubmit == reason not use action and method  so, not form submission-->
+                                <form id="formEmployee" onsubmit="return false" class="form-background">
+                                    <!-- required mark start -->
+                                    <div class="row mt-1 p-1 text-end">
+                                        <div class="col">
+                                            <label for="" class="form-label fw-bold">Required <span
+                                                    class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+                                    <!-- required mark end -->
+
+
+                                    <!-- full name/calling name start -->
+                                    <div class="row mt-1 p-1">
+                                        <div class="col-7">
+                                            <label for="textFullName" class="form-label fw-bold">Full Name : <span
+                                                    class="text-danger">*</span></label>
+                                            <input type="text" class="form-input form-control" id="textFullName"
+                                                placeholder="Enter Full Name" required data-bs-toggle="tooltip"
+                                                data-bs-placement="top" title="Enter Valid Full Name" </div>
+                                            <div class="note">Letters Only</div>
+
+                                        </div>
+
+                                        <div class="col-5">
+                                            <label for="textCallingName" class="form-label fw-bold">Calling Name :
+                                                <span class="text-danger">*</span></label>
+                                            <!-- this == catch the element -->
+                                            <input type="text" class="form-control" id="textCallingName"
+                                                onchange="callingNameValidator(this)" required data-bs-toggle="tooltip"
+                                                data-bs-placement="top" title="Enter Valid Calling Name"
+                                                list="datalistCallingName">
+                                            <datalist id="datalistCallingName">
+
+
+                                            </datalist>
+                                            <div class="note">Select Your Calling Name</div>
+                                        </div>
+
+                                    </div>
+                                    <!-- </div> -->
+                                    <!-- full name/calling name end -->
+
+                                    <!-- nic / gender / dob start -->
+                                    <div class="row mt-1 p-1">
+                                        <div class="col-4">
+                                            <label for="textNic" class="form-label fw-bold">NIC : <span
+                                                    class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="textNic"
+                                                onkeyup="nicValidator(this)" required data-bs-toggle="tooltip"
+                                                data-bs-placement="top" title="Enter Valid Nic">
+                                            <div class="note">Ex : 200150401418 or 996537845V</div>
+                                        </div>
+
+
+                                        <div class="col-4">
+                                            <label for="" class="form-label fw-bold">Gender : <span
+                                                    class="text-danger">*</span></label>
+
+                                            <div class="form-check form-check-inline">
+                                                <input type="radio" class="form-check-input" id="radioMale"
+                                                    name="gender" value="Male" required
+                                                    onchange="employee.gender = this.value;">
+                                                <label for="radioMale" class="form-check-label fw-bold">Male</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input type="radio" class="form-check-input" id="radioFemale"
+                                                    name="gender" value="Female" required
+                                                    onchange="employee.gender = this.value;">
+                                                <label for="radioFemale" class="form-check-label fw-bold">Female</label>
+                                            </div>
+
+                                            <div class="note">Select Your Gender</div>
+                                        </div>
+
+                                        <div class="col-4">
+                                            <label for="dateDate" class="form-label fw-bold">DOB : <span
+                                                    class="text-danger">*</span></label>
+                                            <!-- onkeydown="return false"    ======== can't type on date field -->
+                                            <!-- this == catch element , employee == object name , dob == property name -->
+                                            <input onkeydown="return false"
+                                                onchange="dateValidator(this,'employee','dob')" type="date"
+                                                class="form-control" id="dateDate" required data-bs-toggle="tooltip"
+                                                data-bs-placement="top" title="Select Correct Birth Date">
+                                            <div class="note">Select Your DOB</div>
+                                        </div>
+                                    </div>
+                                    <!-- nic / gender / dob end -->
+
+                                    <!-- email / civil status / designation start -->
+                                    <div class="row mt-1 p-1">
+                                        <div class="col-4">
+                                            <label for="emailEmail" class="form-label fw-bold">Email : <span
+                                                    class="text-danger">*</span></label>
+                                            <input type="email" class="form-control" id="emailEmail"
+                                                placeholder="Enter Email"
+                                                onkeyup="textValidator(this,'^[A-Za-z0-9\\.$]{5,20}[@][a-z]{4,8}[.][a-z]{2,4}$' , 'employee' , 'email')"
+                                                required data-bs-toggle="tooltip" data-bs-placement="top"
+                                                title="Enter Valid Email">
+                                            <!-- this == catch element , employee == object name , email == property name -->
+                                            <div class="note">Ex : chamudi.nc@gmail.com</div>
+                                        </div>
+                                        <div class="col-4">
+                                            <label for="selectCivilStatus" class="form-label fw-bold">Civil Status :
+                                                <span class="text-danger">*</span></label>
+                                            <!-- this == catch element , employee == object name , civilstatus == property name -->
+
+                                            <select name="" id="selectCivilStatus" class="form-select" required
+                                                data-bs-toggle="tooltip" data-bs-placement="top"
+                                                title="Select Correct Civil Status"
+                                                onchange="staticValidator(this,'employee','civilstatus')">
+                                                <option value="" selected disabled>Select Civil Status</option>
+                                                <option value="Single">Single</option>
+                                                <option value="Married">Married</option>
+
+
+                                            </select>
+                                            <div class="note">Select Your Civil Status</div>
+                                        </div>
+                                        <div class="col-4">
+                                            <label for="selectDesignation" class="form-label fw-bold">Designation :
+                                                <span class="text-danger">*</span></label>
+                                            <!-- this == catch element , employee == object name ,  == property name -->
+                                            <select name="" id="selectDesignation" class="form-select" required
+                                                data-bs-toggle="tooltip" data-bs-placement="top"
+                                                title="Select Correct Designation"
+                                                onchange="dynamicValidator(this,'employee','designation_id')">
+
+                                            </select>
+                                            <div class="note">Select Your Designation</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- email / civil status / designation end -->
+
+                                    <!-- status / mobile no / land no start -->
+                                    <div class="row mt-1 p-1">
+                                        <div class="col-4">
+                                            <label for="selectStatus" class="form-label fw-bold">Status : <span
+                                                    class="text-danger">*</span></label>
+                                            <!-- this == catch element , employee == object name , status == property name -->
+                                            <select name="" id="selectStatus" class="form-select" required
+                                                data-bs-toggle="tooltip" data-bs-placement="top"
+                                                title="Enter Correct Status"
+                                                onchange="dynamicValidator(this,'employee','employeeStatuses_id')">
+
+                                            </select>
+                                            <div class="note">Select Your Status</div>
+                                        </div>
+                                        <div class="col-4">
+                                            <label for="textMobileNo" class="form-label fw-bold">Mobile No : <span
+                                                    class="text-danger">*</span></label>
+                                            <!-- this == catch element , employee == object name , mobile == property name -->
+                                            <input type="text" class="form-control" id="textMobileNo"
+                                                onkeyup="textValidator(this , '^[0][7][01245678][0-9]{7}$' ,'employee','mobile')"
+                                                placeholder="Enter Your Mobile No" required data-bs-toggle="tooltip"
+                                                data-bs-placement="top" title="Enter Valid Mobile No">
+                                            <div class="note">Mobile number should have 10 numbers</div>
+                                        </div>
+                                        <div class="col-4">
+                                            <label for="textLandNo" class="form-label fw-bold">Land No :
+                                            </label>
+                                            <!-- this == catch element , employee == object name , land == property name -->
+                                            <input type="text" class="form-control" id="textLandNo"
+                                                placeholder="Enter Your Land No" data-bs-toggle="tooltip"
+                                                data-bs-placement="top" title="Enter Valid Land No"
+                                                onkeyup="textValidator(this, '^[0][12345689][0-9]{8}$', 'employee','land')">
+                                            <div class="note">Land number should have 10 numbers</div>
+                                        </div>
+                                    </div>
+                                    <!-- status / mobile no / land no end -->
+                                    <!-- Address / note start -->
+
+                                    <div class="row mt-1 p-1">
+                                        <!-- <div class="col-6">
+                                             <label for="textareaAddress" class="form-label fw-bold">Address : <span
+                                        class="text-danger">*</span></label>
+                                          <textarea name="" id="textareaAddress" class="form-control" placeholder="Enter Address"
+                                      required onkeyup="textValidator(this, '^[A-Za-z0-9\\/,.]$')"></textarea>
+                                       <div class="note">Enter Your Address</div>
+                                     </div> -->
+                                        <div class="col-6">
+                                            <label for="textareaNote" class="form-label fw-bold">Note : <span
+                                                    class="text-danger">(Optional)</span></label>
+                                            <textarea name="" id="textareaNote" class="form-control"></textarea>
+                                            <div class="note">If you like enter note. You an write here !</div>
+                                        </div>
+                                    </div>
+                                    <!-- Address / note end -->
+                                    <!-- buttons start -->
+                                    <div class="row mt-1 p-1">
+                                        <div class="col-4">
+                                            <button type="button"
+                                                class="btn btn-danger fw-bold button-height">Clear</button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-warning fw-bold button-height"
+                                                onclick="buttonEmployeeEdit()">Edit</button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-success fw-bold button-height"
+                                                onclick="buttonEmployeeSubmit()">Submit</button>
+                                        </div>
+                                    </div>
+                                    <!-- buttons end -->
+                                    <!-- </div> -->
+
+
+
+                                </form>
+                                <!-- form end -->
+
+
+                            </div>
+                        </div>
+
+
+                        <div class="row mt-1">
+                            <div class="col">
+                                <button class="btn btn-primary" data-bs-toggle="collapse"
+                                    data-bs-target="#employeeTableCollapse">Employee Table</button>
+
+                                <div class="collapse" id="employeeTableCollapse">
+                                    <div class="card card-body">
+                                        <!--  table start -->
+                                        <table class="table table-striped" id="tableEmployee">
+                                            <thead class="table-primary">
+                                                <th>#</th>
+                                                <th>Full Name</th>
+                                                <th>NIC</th>
+                                                <th>Mobile</th>
+                                                <th>DOB</th>
+                                                <th>Gender</th>
+                                                <th>Year</th>
+                                                <th>Designation</th>
+                                                <th>Status</th>
+                                                <th>Modify</th>
+                                                <!-- remove modify for hidden buttons -->
+                                            </thead>
+                                            <tbody id="tableEmployeeBody">
+
+
+
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <!-- table end -->
+                            </div>
+                        </div>
+                    </div>
+                    <!-- collapse end -->
+
+
+
+                </div>
+            </div>
+
+            <div class="col-1"></div>
+            <!-- form area end -->
+        </div>
+
+    </div>
+    <!-- <div class="modal" tabindex="-1" id="madalEmployeeView" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="row mt-1 p-1">
+            <div class="col">
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#employeeFormModal">View Employee
+                    Employee</button>
+    </div>       -->
+    <div class="modal" id="employeeModalView" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="text-warning">View Employee</h1>
+                    <button type="button" class="btn btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="crad">
+                        <div class="card-body">
+                            <table class="table table-striped table-bordered border-primary table-warning"
+                                id="employeTableView">
+                                <tr>
+                                    <th>Employee Full Name</th>
+                                    <td id="tdEmployeeFullName"></td>
+                                </tr>
+                                <tr>
+                                    <th>Employee Calling Name</th>
+                                    <td class=" p-3 mb-2 bg-gradient-light text-dark" id="tdEmployeeCallingName"></td>
+                                </tr>
+                                <tr>
+                                    <th>Employee Nic</th>
+                                    <td id="tdEmployeeNic"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-info me-1 fw-bold" onclick="buttonPrintRow()">Print</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    </div>
+
+    <!-- before link employe.js  reason =  tablecommon.js use in employee.js-->
+
+    <script src="commonFunction.js"></script>
+    <script src="commonValidator.js"></script>
+    <script src="employeevalidation.js"></script>
+    <script src="tablecommon.js"></script>
+    <script src="employee.js"></script>
+
+
+</body>
+
+</html>

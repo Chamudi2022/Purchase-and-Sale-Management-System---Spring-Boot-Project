@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- th means thymleaf start (using th to access attributes). file name :: headerFragment is name of the fragment-->
+
+<head th:replace="header :: headerFragment">
+
+
+</head>
+
+<body>
+  <!-- navbar start -->
+  <!-- th means thymleaf start (using th to access attributes).   file name and fragment name -->
+  <nav th:replace="topnavbar :: topNavBarFragment"></nav>
+
+  <!-- navbar end -->
+
+  <!-- dashboard start -->
+  <div class="container-fluid">
+    <div class="card card-body card-border">
+      <div class="card card-body form-background">
+        <div class="row mt-2">
+          <h1>Purchase and Sale Management System for Tharindu Creation</h1>
+        </div>
+        <div class="row mt-3">
+          <!-- <div class="col-1"></div> -->
+          <div class="col-12 d-flex">
+
+            <div class="card me-2" id="Item">
+              <div class="card-header">
+              </div>
+              <div class="card-body"><a href="/item">Item</a>
+                <h5 class="card-title"></h5>
+                <img src="images/glass glue.jpg" style="width: 100px; height: 100px;" alt="">
+              </div>
+              <div class="card-footer">
+              </div>
+            </div>
+
+
+            <div class="card me-2" id="Supplier">
+              <div class="card-header">
+              </div>
+              <div class="card-body"><a href="/supplier">Supplier</a>
+                <h5 class="card-title"></h5>
+                <img src="images/suppliern.jpg" style="width: 100px; height: 100px;" alt="">
+              </div>
+              <div class="card-footer">
+              </div>
+            </div>
+
+            <div class="card me-2" id="priceRequest">
+              <div class="card-header">
+              </div>
+              <div class="card-body"><a href="/pricerequest">Price Request</a>
+                <h5 class="card-title"></h5>
+                <img src="images/price request.jpeg" style="width: 100px; height: 100px;" alt="">
+              </div>
+              <div class="card-footer">
+              </div>
+            </div>
+
+            <div class="card me-2" id="priceList">
+              <div class="card-header">
+              </div>
+              <div class="card-body"><a href="/pricelist">Price List</a>
+                <h5 class="card-title"></h5>
+                <img src="images/price list.jpeg" style="width: 100px; height: 100px;" alt="">
+              </div>
+              <div class="card-footer">
+              </div>
+            </div>
+
+            <div class="card me-2" id="purchaseOrder">
+              <div class="card-header">
+              </div>
+              <div class="card-body"><a href="/purchaseorder">Purchase Order</a>
+                <h5 class="card-title"></h5>
+                <img src="images/purchaseorder.png" style="width: 100px; height: 100px;" alt="">
+              </div>
+              <div class="card-footer">
+              </div>
+            </div>
+
+            <div class="card me-2" id="grn">
+              <div class="card-header">
+              </div>
+              <div class="card-body"><a href="/grn">Grn</a>
+                <h5 class="card-title"></h5>
+                <img src="images/grn.jpeg" style="width: 100px; height: 100px;" alt="">
+              </div>
+              <div class="card-footer">
+              </div>
+            </div>
+
+            <div class="card me-2" id="supplierPayment">
+              <div class="card-header">
+              </div>
+              <div class="card-body"><a href="/supplierpayment">Supplier Payment</a>
+                <h5 class="card-title"></h5>
+                <img src="images/supplierpayment.jpeg" style="width: 100px; height: 100px;" alt="">
+              </div>
+              <div class="card-footer">
+              </div>
+            </div>
+          </div>
+          <!-- <div class="col-1"></div> -->
+        </div>
+
+        <div class="row mt-3">
+          <!-- <div class="col-1"></div> -->
+          <div class="col-12 d-flex">
+
+            <div class="card me-2" id="customer">
+              <div class="card-header">
+              </div>
+              <div class="card-body"><a href="/customer">Customer</a>
+                <h5 class="card-title"></h5>
+                <img src="images/customer.jpg" style="width: 100px; height: 100px;" alt="">
+              </div>
+              <div class="card-footer">
+              </div>
+            </div>
+
+            <div class="card me-2" id="CustomerOrder">
+              <div class="card-header">
+              </div>
+              <div class="card-body"><a href="/customerorder">Customer Order</a>
+                <h5 class="card-title"></h5>
+                <img src="images/orders.jpg" style="width: 100px; height: 100px;" alt="">
+              </div>
+              <div class="card-footer">
+              </div>
+            </div>
+
+            <div class="card me-2" id="customerInvoice">
+              <div class="card-header">
+              </div>
+              <div class="card-body"><a href="/customerinvoice">Customer Invoice</a>
+                <h5 class="card-title"></h5>
+                <img src="images/invoice.jpeg" style="width: 100px; height: 100px;" alt="">
+              </div>
+              <div class="card-footer">
+              </div>
+            </div>
+
+            <div class="card me-2" id="customerPayment">
+              <div class="card-header">
+              </div>
+              <div class="card-body"><a href="/customerpayment">Customer Payment</a>
+                <h5 class="card-title"></h5>
+                <img src="images/customerpayment.jpeg" style="width: 100px; height: 100px;" alt="">
+              </div>
+              <div class="card-footer">
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <!-- <div class="col-1"></div> -->
+      </div>
+    </div>
+  </div>
+
+
+
+  </div>
+
+  <!-- dashboard end -->
+
+  <script src="/script/commonFunction.js"></script>
+  <script>
+    window.addEventListener("load", () => {
+      moduleList = getServiceRequest("/moduleWithoutUser");  //log unu userta, privilage nathi modules genwa ganima
+      for (const module of moduleList) {  //moduleList eken module eka genwa ganima
+        $('#${module.name}').css("display", "none");
+        $('.${module.name}').css("display", "none");  //log wena userta privilage nathi modules topnav bar eken remove kirima. emanisa li walata class damma
+      }
+
+    }) 
+  </script>
+
+</body>
+
+</html>
